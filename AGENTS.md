@@ -52,6 +52,7 @@ say why and propose changing the rule.
 - Comments only for what code can't say: a product decision or a deliberate workaround, with the
   reason. Short, no trailing period.
 - Deferred work: `// TODO: TNT-<n> — <what>`, only with an existing issue; no number, no TODO.
+- New table → demo data in `seed.ts`.
 
 ## Secrets
 

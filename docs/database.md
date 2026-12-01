@@ -40,6 +40,14 @@ CI's `check:migrations` fails when your migration is older than the newest one o
 2. Update your branch from `main`.
 3. Generate it again.
 
+## Demo data
+
+- After migrations, `seedDemoData` fills a database with no users; a database with users is left
+  as it is. Each module adds its own demo data in its `seed.ts`.
+- Demo users have no sign-in accounts and `@demo.invalid` emails, so no real sign-in lands in them.
+- Data every database needs (categories) is a migration, not demo data.
+- To get demo data again locally, reset the db.
+
 ## Tests
 
 Integration tests run on a fresh Postgres of the same image; see `docs/testing.md`.
