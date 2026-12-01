@@ -40,6 +40,7 @@ const foreignKeysMessage =
 const envReaders = [
   "apps/api/src/main.ts",
   "apps/api/src/migrate.ts",
+  "apps/api/src/seed.ts",
   "apps/**/*.config.ts",
 ];
 
