@@ -8,7 +8,7 @@ exports one.
 
 ## Locally
 
-- `pnpm --filter @tnt/api dev` starts the db, applies migrations, then starts the api.
+- `pnpm --filter @tnt/api dev` starts the db, applies migrations, seeds, then starts the api.
 - Only the db: `pnpm --filter @tnt/api db:up`; it listens on `localhost:${POSTGRES_PORT}` (5432),
   with the user, password and database from `.env`.
 - psql inside the container: `docker compose exec db psql -U tnt -d tnt`.
@@ -29,6 +29,8 @@ exports one.
 - Put rules the data must keep (unique, formats, ranges) in the table as constraints, not only in
   code.
 - Never edit a migration that is on `main`: write a new one.
+- Rows every database needs: `pnpm --filter @tnt/api db:generate --custom --name=<what>`, then
+  write the `INSERT` in the generated file.
 
 ## Migrations from parallel branches
 
