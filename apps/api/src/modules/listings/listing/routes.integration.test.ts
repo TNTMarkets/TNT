@@ -36,12 +36,10 @@ dbTest("GET /api/listings/:id answers the listing", async ({ db }) => {
   });
 });
 
-dbTest(
-  "GET /api/listings/:id answers 404 for a missing one",
-  async ({ db }) => {
-    expect(
-      await getListing(db, "01900000-0000-7000-8000-000000000000"),
-    ).toEqual({
+dbTest.for(["01900000-0000-7000-8000-000000000000", "not-a-uuid"])(
+  "GET /api/listings/id answers 404",
+  async (id, { db }) => {
+    expect(await getListing(db, id)).toEqual({
       status: 404,
       body: { error: { code: "listing_not_found" } },
     });
