@@ -28,6 +28,7 @@ dbTest("GET /api/listings/:id answers the listing", async ({ db }) => {
         title: "Dune",
         description: "Paperback, read once",
         priceCents: 1500,
+        location: "Kyiv",
         createdAt: inserted.createdAt.toISOString(),
         updatedAt: inserted.updatedAt.toISOString(),
       },

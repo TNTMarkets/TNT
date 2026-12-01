@@ -1,5 +1,5 @@
 {
-  "id": "d2e1e9bc-0f31-4396-a590-9be063d860ab",
+  "id": "d17b85d9-e83f-4653-984f-120bf3d24c87",
   "prevId": "7a50c578-7209-41d8-9063-d617e34b7cad",
   "version": "7",
   "dialect": "postgresql",
@@ -454,6 +454,12 @@
           "primaryKey": false,
           "notNull": true
         },
+        "location": {
+          "name": "location",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
         "created_at": {
           "name": "created_at",
           "type": "timestamp with time zone",
@@ -529,6 +535,10 @@
         "listings_price_not_negative": {
           "name": "listings_price_not_negative",
           "value": "\"listings\".\"price_cents\" >= 0"
+        },
+        "listings_location_length": {
+          "name": "listings_location_length",
+          "value": "btrim(\"listings\".\"location\") <> '' and char_length(\"listings\".\"location\") <= 100"
         }
       },
       "isRLSEnabled": false

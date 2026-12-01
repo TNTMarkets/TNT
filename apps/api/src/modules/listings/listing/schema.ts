@@ -22,6 +22,7 @@ export const listings = pgTable(
     title: text().notNull(),
     description: text().notNull(),
     priceCents: integer("price_cents").notNull(),
+    location: text().notNull(),
     createdAt: createdAt(),
     updatedAt: updatedAt(),
   },
@@ -37,5 +38,9 @@ export const listings = pgTable(
       sql`char_length(${table.description}) <= 5000`,
     ),
     check("listings_price_not_negative", sql`${table.priceCents} >= 0`),
+    check(
+      "listings_location_length",
+      sql`btrim(${table.location}) <> '' and char_length(${table.location}) <= 100`,
+    ),
   ],
 );

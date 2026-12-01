@@ -18,6 +18,7 @@ export const listingSchema = z.object({
   title: z.string(),
   description: z.string(),
   priceCents: z.int().nonnegative(),
+  location: z.string(),
   createdAt: z.iso.datetime(),
   updatedAt: z.iso.datetime(),
 });

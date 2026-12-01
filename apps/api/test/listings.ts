@@ -17,5 +17,6 @@ export async function validListingValues(
     title: "Dune",
     description: "Paperback, read once",
     priceCents: 1500,
+    location: "Kyiv",
   };
 }

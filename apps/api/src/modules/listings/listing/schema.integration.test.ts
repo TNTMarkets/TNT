@@ -16,6 +16,8 @@ dbTest.for<[string, ListingChange]>([
   ["a title over 120 characters", { title: "a".repeat(121) }],
   ["a description over 5000 characters", { description: "a".repeat(5001) }],
   ["a negative price", { priceCents: -1 }],
+  ["a blank location", { location: "   " }],
+  ["a location over 100 characters", { location: "a".repeat(101) }],
 ])("a listing with %s is rejected", async ([, change], { db }) => {
   const values = await validListingValues(db);
 
@@ -24,21 +26,19 @@ dbTest.for<[string, ListingChange]>([
   ).rejects.toMatchObject({ cause: { code: CHECK_VIOLATION } });
 });
 
-dbTest(
-  "a 120-character title, 5000-character description and free price fit",
-  async ({ db }) => {
-    const values = await validListingValues(db);
+dbTest("a listing at every limit fits", async ({ db }) => {
+  const values = await validListingValues(db);
 
-    await expect(
-      db.insert(listings).values({
-        ...values,
-        title: "a".repeat(120),
-        description: "a".repeat(5000),
-        priceCents: 0,
-      }),
-    ).resolves.toBeDefined();
-  },
-);
+  await expect(
+    db.insert(listings).values({
+      ...values,
+      title: "a".repeat(120),
+      description: "a".repeat(5000),
+      priceCents: 0,
+      location: "a".repeat(100),
+    }),
+  ).resolves.toBeDefined();
+});
 
 dbTest("a listing needs an existing seller and category", async ({ db }) => {
   const values = await validListingValues(db);
