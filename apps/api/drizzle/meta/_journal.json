@@ -15,6 +15,13 @@
       "when": 1794417026504,
       "tag": "0001_create_accounts",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796136849515,
+      "tag": "0002_create_listings",
+      "breakpoints": true
     }
   ]
 }
