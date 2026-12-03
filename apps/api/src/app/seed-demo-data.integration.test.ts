@@ -11,7 +11,7 @@ async function userEmails(db: Parameters<typeof seedDemoData>[0]) {
 }
 
 dbTest(
-  "on an empty database, adds demo users with no sign-in accounts",
+  "on an empty database, adds demo users with no sign-in accounts, and listings",
   async ({ db }) => {
     expect(await seedDemoData(db)).toBe(true);
 
@@ -21,6 +21,7 @@ dbTest(
       [],
     );
     expect(await db.execute(sql`select 1 from accounts`)).toHaveLength(0);
+    expect(await db.execute(sql`select 1 from listings`)).not.toHaveLength(0);
   },
 );
 
