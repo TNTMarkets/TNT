@@ -10,3 +10,5 @@ export function createListingsModule({ db }: { db: Db }): AppModule {
   router.use(listingRoutes({ db }));
   return { router };
 }
+
+export { seedListings } from "./seed.ts";

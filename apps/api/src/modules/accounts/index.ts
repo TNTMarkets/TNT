@@ -23,3 +23,5 @@ export function createAccountsModule({ db, auth }: { db: Db; auth: Auth }) {
 
 export { createAuth } from "./auth/auth.ts";
 export { authConfigFromEnv, type AuthConfig } from "./auth/config.ts";
+export { hasUsers } from "./auth/queries.ts";
+export { seedAccounts } from "./seed.ts";

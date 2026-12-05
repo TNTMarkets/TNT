@@ -14,6 +14,7 @@ env:
   BETTER_AUTH_SECRET: ci-secret-at-least-32-characters-long
   INTRA42_CLIENT_ID: ci
   INTRA42_CLIENT_SECRET: ci
+  SEED_DEMO_DATA: "true"
 
 concurrency:
   group: ci-${{ github.ref }}

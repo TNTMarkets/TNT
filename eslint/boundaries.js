@@ -68,7 +68,7 @@ export function boundariesConfig(deps = moduleDeps, fkDeps = foreignKeyDeps) {
         "boundaries/files": [
           {
             pattern: [
-              "apps/api/src/{main,migrate}.ts",
+              "apps/api/src/{main,migrate,seed}.ts",
               "apps/web/src/main.tsx",
             ],
             category: "entry",

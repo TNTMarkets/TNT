@@ -10,8 +10,8 @@
 /apps/api/drizzle/                 @Udobnaja @LavrAnastasia
 /apps/api/drizzle.config.ts        @Udobnaja @LavrAnastasia
 
-/compose*.yaml                     @Udobnaja @LavrAnastasia
-Dockerfile                         @Udobnaja @LavrAnastasia
+/compose*.yaml                     @avaneeko @Udobnaja
+Dockerfile                         @avaneeko @Udobnaja
 /apps/web/nginx/                   @Udobnaja @LavrAnastasia
 vitest.config.ts                   @Udobnaja @LavrAnastasia
 /apps/web/e2e/playwright.config.ts @Udobnaja @LavrAnastasia
@@ -19,7 +19,7 @@ vitest.config.ts                   @Udobnaja @LavrAnastasia
 /docs/                             @Udobnaja @LavrAnastasia
 
 /.github/                 @Udobnaja @LavrAnastasia
-/scripts/                 @Udobnaja @LavrAnastasia
+/scripts/                 @avaneeko @Udobnaja
 /package.json             @Udobnaja @LavrAnastasia
 /pnpm-workspace.yaml      @Udobnaja @LavrAnastasia
 /tsconfig.base.json       @Udobnaja @LavrAnastasia

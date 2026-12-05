@@ -10,3 +10,8 @@ export async function getCurrentUser(db: Db, id: string | null) {
     .where(eq(users.id, id));
   return user ?? null;
 }
+
+export async function hasUsers(db: Db): Promise<boolean> {
+  const [row] = await db.select({ id: users.id }).from(users).limit(1);
+  return row !== undefined;
+}

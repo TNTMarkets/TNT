@@ -8,7 +8,7 @@ exports one.
 
 ## Locally
 
-- `pnpm --filter @tnt/api dev` starts the db, applies migrations, then starts the api.
+- `pnpm --filter @tnt/api dev` starts the db, applies migrations, seeds, then starts the api.
 - Only the db: `pnpm --filter @tnt/api db:up`; it listens on `localhost:${POSTGRES_PORT}` (5432),
   with the user, password and database from `.env`.
 - psql inside the container: `docker compose exec db psql -U tnt -d tnt`.
@@ -29,6 +29,8 @@ exports one.
 - Put rules the data must keep (unique, formats, ranges) in the table as constraints, not only in
   code.
 - Never edit a migration that is on `main`: write a new one.
+- Rows every database needs: `pnpm --filter @tnt/api db:generate --custom --name=<what>`, then
+  write the `INSERT` in the generated file.
 
 ## Migrations from parallel branches
 
@@ -39,6 +41,16 @@ CI's `check:migrations` fails when your migration is older than the newest one o
    snapshot and the journal entry.
 2. Update your branch from `main`.
 3. Generate it again.
+
+## Demo data
+
+- With `SEED_DEMO_DATA=true`, after migrations `seedDemoData` fills a database with no users; a
+  database with users is left as it is. Production leaves it unset.
+- Only tables users write to get demo rows: the module adds them in its `seed.ts`, and
+  `app/seed-demo-data.ts` calls it, passing ids from one module to the next.
+- Demo users have no sign-in accounts and `@demo.invalid` emails, so no real sign-in lands in them.
+- Data every database needs (categories) is a migration, not demo data.
+- To get demo data again locally, reset the db.
 
 ## Tests
 
