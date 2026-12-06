@@ -61,6 +61,11 @@
   --text-label--letter-spacing: 0em;
   --text-label--font-weight: 600;
 
+  --text-badge: 0.6875rem;
+  --text-badge--line-height: 0.875rem;
+  --text-badge--letter-spacing: 0em;
+  --text-badge--font-weight: 700;
+
   --text-small-medium: 0.8125rem;
   --text-small-medium--line-height: 1.125rem;
   --text-small-medium--letter-spacing: 0em;
