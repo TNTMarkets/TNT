@@ -1,6 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent } from "storybook/test";
-import { ButtonPrimaryL, ButtonPrimaryM } from "./Button.tsx";
+import {
+  ButtonPrimaryL,
+  ButtonPrimaryM,
+  ButtonSecondaryL,
+  ButtonSecondaryM,
+} from "./Button.tsx";
 
 const meta = {
   component: ButtonPrimaryM,
@@ -23,6 +28,24 @@ export const PrimaryM: Story = {
 
 export const PrimaryL: Story = {
   render: (args) => <ButtonPrimaryL {...args} />,
+  play: async ({ canvas }) => {
+    const button = canvas.getByRole("button", { name: "Button" });
+    await expect(button.getBoundingClientRect().width).toBe(110);
+    await expect(button.getBoundingClientRect().height).toBe(52);
+  },
+};
+
+export const SecondaryM: Story = {
+  render: (args) => <ButtonSecondaryM {...args} />,
+};
+
+export const SecondaryL: Story = {
+  render: (args) => <ButtonSecondaryL {...args} />,
+  play: async ({ canvas }) => {
+    const button = canvas.getByRole("button", { name: "Button" });
+    await expect(button.getBoundingClientRect().width).toBe(110);
+    await expect(button.getBoundingClientRect().height).toBe(52);
+  },
 };
 
 export const Disabled: Story = {
