@@ -65,7 +65,7 @@ export function ButtonAccentM({
     <button
       {...props}
       type={type}
-      className={`inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full bg-brand-orange px-5 font-sans text-label whitespace-nowrap text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-inverse disabled:cursor-not-allowed ${className}`}
+      className={`inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full bg-accent px-5 font-sans text-label whitespace-nowrap text-inverse-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-inverse disabled:cursor-not-allowed ${className}`}
     />
   );
 }
@@ -79,7 +79,7 @@ export function ButtonAccentL({
     <button
       {...props}
       type={type}
-      className={`inline-flex h-13 min-w-27.5 cursor-pointer items-center justify-center gap-2 rounded-full bg-brand-orange px-7 font-sans text-label-large whitespace-nowrap text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-inverse disabled:cursor-not-allowed ${className}`}
+      className={`inline-flex h-13 min-w-27.5 cursor-pointer items-center justify-center gap-2 rounded-full bg-accent px-7 font-sans text-label-large whitespace-nowrap text-inverse-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-inverse disabled:cursor-not-allowed ${className}`}
     />
   );
 }

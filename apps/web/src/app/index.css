@@ -85,6 +85,7 @@
   --color-surface: light-dark(#ffffff, #ffffff);
   --color-muted: light-dark(#efefeb, #efefeb);
   --color-inverse: light-dark(#141414, #141414);
+  --color-accent: light-dark(#d6400a, #d6400a);
 
   --color-foreground: light-dark(#141414, #141414);
   --color-foreground-secondary: light-dark(#6b6e73, #6b6e73);
