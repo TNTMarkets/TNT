@@ -55,3 +55,59 @@ export function ButtonSecondaryL({
     />
   );
 }
+
+export function ButtonAccentM({
+  type = "button",
+  className = "",
+  ...props
+}: ComponentProps<"button">) {
+  return (
+    <button
+      {...props}
+      type={type}
+      className={`inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full bg-brand-orange px-5 font-sans text-label whitespace-nowrap text-inverse-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-inverse disabled:cursor-not-allowed ${className}`}
+    />
+  );
+}
+
+export function ButtonAccentL({
+  type = "button",
+  className = "",
+  ...props
+}: ComponentProps<"button">) {
+  return (
+    <button
+      {...props}
+      type={type}
+      className={`inline-flex h-13 min-w-27.5 cursor-pointer items-center justify-center gap-2 rounded-full bg-brand-orange px-7 font-sans text-label-large whitespace-nowrap text-inverse-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-inverse disabled:cursor-not-allowed ${className}`}
+    />
+  );
+}
+
+export function ButtonSoftM({
+  type = "button",
+  className = "",
+  ...props
+}: ComponentProps<"button">) {
+  return (
+    <button
+      {...props}
+      type={type}
+      className={`inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full bg-muted px-5 font-sans text-label whitespace-nowrap text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-inverse disabled:cursor-not-allowed ${className}`}
+    />
+  );
+}
+
+export function ButtonSoftL({
+  type = "button",
+  className = "",
+  ...props
+}: ComponentProps<"button">) {
+  return (
+    <button
+      {...props}
+      type={type}
+      className={`inline-flex h-13 min-w-27.5 cursor-pointer items-center justify-center gap-2 rounded-full bg-muted px-7 font-sans text-label-large whitespace-nowrap text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-inverse disabled:cursor-not-allowed ${className}`}
+    />
+  );
+}

@@ -1,10 +1,14 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent } from "storybook/test";
 import {
+  ButtonAccentL,
+  ButtonAccentM,
   ButtonPrimaryL,
   ButtonPrimaryM,
   ButtonSecondaryL,
   ButtonSecondaryM,
+  ButtonSoftL,
+  ButtonSoftM,
 } from "./Button.tsx";
 
 const meta = {
@@ -46,6 +50,22 @@ export const SecondaryL: Story = {
     await expect(button.getBoundingClientRect().width).toBe(110);
     await expect(button.getBoundingClientRect().height).toBe(52);
   },
+};
+
+export const AccentM: Story = {
+  render: (args) => <ButtonAccentM {...args} />,
+};
+
+export const AccentL: Story = {
+  render: (args) => <ButtonAccentL {...args} />,
+};
+
+export const SoftM: Story = {
+  render: (args) => <ButtonSoftM {...args} />,
+};
+
+export const SoftL: Story = {
+  render: (args) => <ButtonSoftL {...args} />,
 };
 
 export const Disabled: Story = {
