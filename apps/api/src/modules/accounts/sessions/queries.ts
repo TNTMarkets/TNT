@@ -19,6 +19,7 @@ export async function listSessions(
     .orderBy(
       desc(sql`${sessions.id} = ${currentSessionId}`),
       desc(sessions.updatedAt),
+      desc(sessions.id),
     );
   return rows.map((row) => ({
     id: row.id,

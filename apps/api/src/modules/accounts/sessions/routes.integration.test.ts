@@ -81,7 +81,8 @@ dbTest(
     const { app, createSession } = await setupAccounts(db);
     const ada = await insertTestUser(db);
     const bob = await insertTestUser(db);
-    const laptop = await createSession(ada.id);
+    const inSixDays = new Date(Date.now() + 6 * 24 * 60 * 60 * 1000);
+    const laptop = await createSession(ada.id, { expiresAt: inSixDays });
     const phone = await createSession(ada.id);
     const bobLaptop = await createSession(bob.id);
 
@@ -92,9 +93,11 @@ dbTest(
     });
 
     expect(res.status).toBe(204);
-    expect(res.headers.getSetCookie().join("; ")).toMatch(
-      /better-auth\.session_token=;/,
-    );
+    const tokenCookies = res.headers
+      .getSetCookie()
+      .filter((cookie) => cookie.startsWith("better-auth.session_token="));
+    expect(tokenCookies).toHaveLength(1);
+    expect(tokenCookies[0]).toMatch(/^better-auth\.session_token=;/);
     for (const device of [laptop, phone]) {
       expect(
         await request(app, { path: "/api/me", headers: device.headers }),

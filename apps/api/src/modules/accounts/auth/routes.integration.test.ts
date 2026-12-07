@@ -1,9 +1,11 @@
+import type { BetterAuthPlugin } from "better-auth";
 import { expect } from "vitest";
 import { z } from "zod";
 import { dbTest } from "#test/db.ts";
 import { request, requestWithHeaders } from "#test/http.ts";
+import { insertTestUser } from "#test/users.ts";
 import { setupAccounts, testAuthConfig as config } from "#test/accounts.ts";
-import { users } from "./schema.ts";
+import { sessions, users } from "./schema.ts";
 
 dbTest("GET /api/me answers no user without a session", async ({ db }) => {
   const { app } = await setupAccounts(db);
@@ -47,6 +49,39 @@ dbTest(
     expect(res.headers.getSetCookie().join("; ")).toContain(
       "better-auth.session_token=",
     );
+  },
+);
+
+dbTest(
+  "GET /api/me answers no user when the session is deleted while it's refreshed",
+  async ({ db }) => {
+    const deleteBeforeRefresh: BetterAuthPlugin = {
+      id: "delete-before-refresh",
+      init: () => ({
+        options: {
+          databaseHooks: {
+            session: {
+              update: {
+                before: async () => {
+                  await db.delete(sessions);
+                },
+              },
+            },
+          },
+        },
+      }),
+    };
+    const { app, createSession } = await setupAccounts(db, {
+      plugins: [deleteBeforeRefresh],
+    });
+    const user = await insertTestUser(db);
+    const inSixDays = new Date(Date.now() + 6 * 24 * 60 * 60 * 1000);
+    const { headers } = await createSession(user.id, { expiresAt: inSixDays });
+
+    expect(await request(app, { path: "/api/me", headers })).toEqual({
+      status: 200,
+      body: { user: null },
+    });
   },
 );
 

@@ -1,4 +1,5 @@
 import { eq } from "drizzle-orm";
+import type { BetterAuthPlugin } from "better-auth";
 import { testUtils, type TestHelpers } from "better-auth/plugins";
 import type { Db } from "#platform/db/db.ts";
 import { createApp } from "#app/create-app.ts";
@@ -11,11 +12,14 @@ export const testAuthConfig = {
   intra42: { clientId: "test-client-id", clientSecret: "test-client-secret" },
 };
 
-export async function setupAccounts(db: Db) {
+export async function setupAccounts(
+  db: Db,
+  { plugins = [] }: { plugins?: BetterAuthPlugin[] } = {},
+) {
   const auth = createAuth({
     db,
     config: testAuthConfig,
-    plugins: [testUtils()],
+    plugins: [testUtils(), ...plugins],
   });
   const accounts = createAccountsModule({ db, auth });
   const app = createApp({
