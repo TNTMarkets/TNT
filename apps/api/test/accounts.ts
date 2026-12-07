@@ -43,3 +43,24 @@ export async function setupAccounts(
 
   return { app, createSession };
 }
+
+export function beforeSessionUpdate(
+  run: () => Promise<unknown>,
+): BetterAuthPlugin {
+  return {
+    id: "before-session-update",
+    init: () => ({
+      options: {
+        databaseHooks: {
+          session: {
+            update: {
+              before: async () => {
+                await run();
+              },
+            },
+          },
+        },
+      },
+    }),
+  };
+}

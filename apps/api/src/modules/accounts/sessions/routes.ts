@@ -5,7 +5,7 @@ import type { Db } from "#platform/db/db.ts";
 import {
   getCurrentSessionId,
   getCurrentUserId,
-  requireSession,
+  requireUser,
   type GetSession,
 } from "#platform/http/require-user.ts";
 import { deleteUserSessions, listSessions } from "./queries.ts";
@@ -21,7 +21,7 @@ export function sessionRoutes({
 }): Router {
   const router = Router();
 
-  router.get("/sessions", requireSession(getSession), async (_req, res) => {
+  router.get("/sessions", requireUser(getSession), async (_req, res) => {
     const sessions = await listSessions(db, {
       userId: getCurrentUserId(res),
       currentSessionId: getCurrentSessionId(res),
@@ -31,7 +31,7 @@ export function sessionRoutes({
 
   router.delete(
     "/sessions",
-    requireSession(getSession, { refresh: false }),
+    requireUser(getSession, { refresh: false }),
     async (req, res) => {
       await deleteUserSessions(db, getCurrentUserId(res));
       res.append("set-cookie", await clearSessionCookies(req.headers));

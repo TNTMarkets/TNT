@@ -19,25 +19,25 @@ dbTest("GET /api/sessions needs a signed-in user", async ({ db }) => {
 });
 
 dbTest(
-  "GET /api/sessions lists the user's live sessions, this device first, then the most recent",
+  "GET /api/sessions lists the user's live sessions, this device first, then by last activity",
   async ({ db }) => {
     const { app, createSession } = await setupAccounts(db);
-    const ada = await insertTestUser(db);
-    const bob = await insertTestUser(db);
+    const user = await insertTestUser(db);
+    const otherUser = await insertTestUser(db);
     const minuteAgo = new Date(Date.now() - 60 * 1000);
     const hourAgo = new Date(Date.now() - 60 * 60 * 1000);
     const dayAgo = new Date(Date.now() - 24 * 60 * 60 * 1000);
-    const laptop = await createSession(ada.id, {
+    const laptop = await createSession(user.id, {
       userAgent: CHROME_ON_MAC,
       updatedAt: minuteAgo,
     });
-    const phone = await createSession(ada.id, {
+    const phone = await createSession(user.id, {
       userAgent: SAFARI_ON_IPHONE,
       updatedAt: hourAgo,
     });
-    const unknown = await createSession(ada.id, { updatedAt: dayAgo });
-    await createSession(ada.id, { expiresAt: hourAgo });
-    await createSession(bob.id);
+    const unknown = await createSession(user.id, { updatedAt: dayAgo });
+    await createSession(user.id, { expiresAt: hourAgo });
+    await createSession(otherUser.id);
 
     expect(
       await request(app, { path: "/api/sessions", headers: laptop.headers }),
@@ -79,12 +79,12 @@ dbTest(
   "DELETE /api/sessions logs the user out everywhere, this device included",
   async ({ db }) => {
     const { app, createSession } = await setupAccounts(db);
-    const ada = await insertTestUser(db);
-    const bob = await insertTestUser(db);
+    const user = await insertTestUser(db);
+    const otherUser = await insertTestUser(db);
     const inSixDays = new Date(Date.now() + 6 * 24 * 60 * 60 * 1000);
-    const laptop = await createSession(ada.id, { expiresAt: inSixDays });
-    const phone = await createSession(ada.id);
-    const bobLaptop = await createSession(bob.id);
+    const laptop = await createSession(user.id, { expiresAt: inSixDays });
+    const phone = await createSession(user.id);
+    const otherUserSession = await createSession(otherUser.id);
 
     const res = await requestWithHeaders(app, {
       method: "DELETE",
@@ -104,7 +104,10 @@ dbTest(
       ).toEqual({ status: 200, body: { user: null } });
     }
     expect(
-      await request(app, { path: "/api/me", headers: bobLaptop.headers }),
-    ).toMatchObject({ status: 200, body: { user: { id: bob.id } } });
+      await request(app, {
+        path: "/api/me",
+        headers: otherUserSession.headers,
+      }),
+    ).toMatchObject({ status: 200, body: { user: { id: otherUser.id } } });
   },
 );

@@ -108,3 +108,6 @@ Commands inside Docker images aren't in the workspace; this rule doesn't apply t
   B's tables; it calls B's functions.
 - Realtime (Socket.io, not installed yet) goes in `apps/api/src/platform/realtime`, not in a
   module: chat and notifications send events through it, so they don't import each other.
+- `apps/api/src/modules/accounts/sessions` queries the `sessions` table with Drizzle, not `auth.api`
+  (it returns session tokens). Keep Better Auth's `cookieCache` and `secondaryStorage` off
+  (`accounts/auth/auth.ts`): with either on, log out everywhere stops working.
