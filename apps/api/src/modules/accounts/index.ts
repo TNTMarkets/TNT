@@ -4,6 +4,7 @@ import type { Db } from "#platform/db/db.ts";
 import type { GetUserId } from "#platform/http/require-user.ts";
 import type { Auth } from "./auth/auth.ts";
 import { authRoutes } from "./auth/routes.ts";
+import { sessionRoutes } from "./sessions/routes.ts";
 
 export function createAccountsModule({ db, auth }: { db: Db; auth: Auth }) {
   const getUserId: GetUserId = async (headers, res) => {
@@ -18,6 +19,7 @@ export function createAccountsModule({ db, auth }: { db: Db; auth: Auth }) {
   };
   const router = Router();
   router.use(authRoutes({ db, getUserId }));
+  router.use(sessionRoutes());
   return { router, authHandler: toNodeHandler(auth), getUserId };
 }
 

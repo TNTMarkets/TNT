@@ -10,3 +10,18 @@ export const meResponseSchema = z.object({
     .nullable(),
 });
 export type MeResponse = z.infer<typeof meResponseSchema>;
+
+export const sessionSchema = z.object({
+  id: z.uuid(),
+  browser: z.string().nullable(),
+  os: z.string().nullable(),
+  deviceType: z.enum(["desktop", "mobile", "tablet", "tv"]).nullable(),
+  lastActiveAt: z.iso.datetime(),
+  current: z.boolean(),
+});
+export type Session = z.infer<typeof sessionSchema>;
+
+export const sessionsResponseSchema = z.object({
+  sessions: z.array(sessionSchema),
+});
+export type SessionsResponse = z.infer<typeof sessionsResponseSchema>;

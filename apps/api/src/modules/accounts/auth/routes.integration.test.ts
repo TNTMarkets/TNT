@@ -1,34 +1,12 @@
-import { eq } from "drizzle-orm";
-import { testUtils, type TestHelpers } from "better-auth/plugins";
 import { expect } from "vitest";
 import { z } from "zod";
-import type { Db } from "#platform/db/db.ts";
 import { dbTest } from "#test/db.ts";
 import { request, requestWithHeaders } from "#test/http.ts";
-import { createApp } from "#app/create-app.ts";
-import { createAccountsModule, createAuth } from "#modules/accounts/index.ts";
-import { sessions, users } from "./schema.ts";
-
-const config = {
-  baseURL: "http://localhost:3000",
-  secret: "test-secret-at-least-32-characters-long",
-  intra42: { clientId: "test-client-id", clientSecret: "test-client-secret" },
-};
-
-async function setup(db: Db) {
-  const auth = createAuth({ db, config, plugins: [testUtils()] });
-  const accounts = createAccountsModule({ db, auth });
-  const app = createApp({
-    db,
-    auth: accounts.authHandler,
-    modules: [accounts],
-  });
-  const { test } = (await auth.$context) as unknown as { test: TestHelpers };
-  return { app, test };
-}
+import { setupAccounts, testAuthConfig as config } from "#test/accounts.ts";
+import { users } from "./schema.ts";
 
 dbTest("GET /api/me answers no user without a session", async ({ db }) => {
-  const { app } = await setup(db);
+  const { app } = await setupAccounts(db);
 
   expect(await request(app, { path: "/api/me" })).toEqual({
     status: 200,
@@ -37,15 +15,13 @@ dbTest("GET /api/me answers no user without a session", async ({ db }) => {
 });
 
 dbTest("GET /api/me answers the signed-in user", async ({ db }) => {
-  const { app, test } = await setup(db);
+  const { app, createSession } = await setupAccounts(db);
   const [user] = await db
     .insert(users)
     .values({ name: "Ada", email: "ada@student.42.fr" })
     .returning();
   if (!user) throw new Error("user not inserted");
-  const headers = Object.fromEntries(
-    await test.getAuthHeaders({ userId: user.id }),
-  );
+  const { headers } = await createSession(user.id);
 
   expect(await request(app, { path: "/api/me", headers })).toEqual({
     status: 200,
@@ -56,20 +32,14 @@ dbTest("GET /api/me answers the signed-in user", async ({ db }) => {
 dbTest(
   "a day-old session is extended and the browser gets the new cookie",
   async ({ db }) => {
-    const { app, test } = await setup(db);
+    const { app, createSession } = await setupAccounts(db);
     const [user] = await db
       .insert(users)
       .values({ name: "Ada", email: "ada@student.42.fr" })
       .returning();
     if (!user) throw new Error("user not inserted");
-    const headers = Object.fromEntries(
-      await test.getAuthHeaders({ userId: user.id }),
-    );
     const inOneDay = new Date(Date.now() + 24 * 60 * 60 * 1000);
-    await db
-      .update(sessions)
-      .set({ expiresAt: inOneDay })
-      .where(eq(sessions.userId, user.id));
+    const { headers } = await createSession(user.id, { expiresAt: inOneDay });
 
     const res = await requestWithHeaders(app, { path: "/api/me", headers });
 
@@ -83,7 +53,7 @@ dbTest(
 dbTest(
   "sign-in with 42 sends the user to 42 with our app and callback",
   async ({ db }) => {
-    const { app } = await setup(db);
+    const { app } = await setupAccounts(db);
 
     const { status, body } = await request(app, {
       method: "POST",
