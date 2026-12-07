@@ -35,7 +35,7 @@ dbTest("GET /api/me answers the signed-in user", async ({ db }) => {
 });
 
 dbTest(
-  "a day-old session is extended and the browser gets the new cookie",
+  "a session last refreshed over an hour ago is extended and the browser gets the new cookie",
   async ({ db }) => {
     const { app, createSession } = await setupAccounts(db);
     const [user] = await db
@@ -43,8 +43,13 @@ dbTest(
       .values({ name: "Ada", email: "ada@student.42.fr" })
       .returning();
     if (!user) throw new Error("user not inserted");
-    const inOneDay = new Date(Date.now() + 24 * 60 * 60 * 1000);
-    const { headers } = await createSession(user.id, { expiresAt: inOneDay });
+    const sessionLifetime = 7 * 24 * 60 * 60 * 1000;
+    const refreshedOverAnHourAgo = new Date(
+      Date.now() + sessionLifetime - 61 * 60 * 1000,
+    );
+    const { headers } = await createSession(user.id, {
+      expiresAt: refreshedOverAnHourAgo,
+    });
 
     const res = await requestWithHeaders(app, { path: "/api/me", headers });
 

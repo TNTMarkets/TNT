@@ -29,11 +29,11 @@ dbTest(
     const dayAgo = new Date(Date.now() - 24 * 60 * 60 * 1000);
     const laptop = await createSession(user.id, {
       userAgent: CHROME_ON_MAC,
-      updatedAt: minuteAgo,
+      updatedAt: hourAgo,
     });
     const phone = await createSession(user.id, {
       userAgent: SAFARI_ON_IPHONE,
-      updatedAt: hourAgo,
+      updatedAt: minuteAgo,
     });
     const unknown = await createSession(user.id, { updatedAt: dayAgo });
     await createSession(user.id, { expiresAt: hourAgo });
@@ -50,7 +50,7 @@ dbTest(
             browser: "Chrome",
             os: "macOS",
             deviceType: "desktop",
-            lastActiveAt: minuteAgo.toISOString(),
+            lastActiveAt: hourAgo.toISOString(),
             current: true,
           },
           {
@@ -58,7 +58,7 @@ dbTest(
             browser: "Safari",
             os: "iOS",
             deviceType: "mobile",
-            lastActiveAt: hourAgo.toISOString(),
+            lastActiveAt: minuteAgo.toISOString(),
             current: false,
           },
           {
@@ -84,7 +84,7 @@ dbTest(
     const inSixDays = new Date(Date.now() + 6 * 24 * 60 * 60 * 1000);
     const laptop = await createSession(user.id, { expiresAt: inSixDays });
     const phone = await createSession(user.id);
-    const otherUserSession = await createSession(otherUser.id);
+    const otherUserLaptop = await createSession(otherUser.id);
 
     const res = await requestWithHeaders(app, {
       method: "DELETE",
@@ -106,7 +106,7 @@ dbTest(
     expect(
       await request(app, {
         path: "/api/me",
-        headers: otherUserSession.headers,
+        headers: otherUserLaptop.headers,
       }),
     ).toMatchObject({ status: 200, body: { user: { id: otherUser.id } } });
   },

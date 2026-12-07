@@ -24,4 +24,5 @@ export type Session = z.infer<typeof sessionSchema>;
 export const sessionsResponseSchema = z.object({
   sessions: z.array(sessionSchema),
 });
+// TODO: TNT-53 — use in the Settings tab
 export type SessionsResponse = z.infer<typeof sessionsResponseSchema>;
