@@ -4,20 +4,20 @@ import type { Db } from "#platform/db/db.ts";
 import {
   findCurrentUserId,
   allowGuest,
-  type GetUserId,
+  type GetSession,
 } from "#platform/http/require-user.ts";
 import { getCurrentUser } from "./queries.ts";
 
 export function authRoutes({
   db,
-  getUserId,
+  getSession,
 }: {
   db: Db;
-  getUserId: GetUserId;
+  getSession: GetSession;
 }): Router {
   const router = Router();
 
-  router.get("/me", allowGuest(getUserId), async (_req, res) => {
+  router.get("/me", allowGuest(getSession), async (_req, res) => {
     const user = await getCurrentUser(db, findCurrentUserId(res));
     res.json(meResponseSchema.parse({ user }));
   });

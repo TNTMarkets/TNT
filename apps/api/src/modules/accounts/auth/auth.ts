@@ -22,6 +22,7 @@ export function createAuth({
     database: drizzleAdapter(db, { provider: "pg", schema, usePlural: true }),
     advanced: { database: { generateId: false } },
     account: { encryptOAuthTokens: true },
+    session: { updateAge: 60 * 60 },
     plugins: [
       genericOAuth({
         config: [

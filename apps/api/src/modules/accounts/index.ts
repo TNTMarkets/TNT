@@ -1,24 +1,17 @@
 import { Router } from "express";
-import { fromNodeHeaders, toNodeHandler } from "better-auth/node";
+import { toNodeHandler } from "better-auth/node";
 import type { Db } from "#platform/db/db.ts";
-import type { GetUserId } from "#platform/http/require-user.ts";
 import type { Auth } from "./auth/auth.ts";
 import { authRoutes } from "./auth/routes.ts";
+import { createSessionHttp } from "./auth/session-http.ts";
+import { sessionRoutes } from "./sessions/routes.ts";
 
 export function createAccountsModule({ db, auth }: { db: Db; auth: Auth }) {
-  const getUserId: GetUserId = async (headers, res) => {
-    const { headers: out, response } = await auth.api.getSession({
-      headers: fromNodeHeaders(headers),
-      returnHeaders: true,
-    });
-    // Keep the refreshed session cookie
-    const cookies = out.getSetCookie();
-    if (cookies.length > 0) res.append("set-cookie", cookies);
-    return response?.user.id ?? null;
-  };
+  const { getSession, clearSessionCookies } = createSessionHttp(auth);
   const router = Router();
-  router.use(authRoutes({ db, getUserId }));
-  return { router, authHandler: toNodeHandler(auth), getUserId };
+  router.use(authRoutes({ db, getSession }));
+  router.use(sessionRoutes({ db, getSession, clearSessionCookies }));
+  return { router, authHandler: toNodeHandler(auth), getSession };
 }
 
 export { createAuth } from "./auth/auth.ts";
