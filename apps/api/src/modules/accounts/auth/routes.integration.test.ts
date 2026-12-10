@@ -114,11 +114,11 @@ dbTest.for([
 );
 
 dbTest.for([
-  { first: "42", second: "google" },
-  { first: "google", second: "42" },
+  { first: "42", second: "google", image: null },
+  { first: "google", second: "42", image: "https://example.com/first.png" },
 ] as const)(
-  "$first and then $second with the same email is one user, with the name and photo from $first",
-  async ({ first, second }, { db }) => {
+  "$first and then $second with the same email is one user, with the profile from $first",
+  async ({ first, second, image }, { db }) => {
     const { app } = await setupAccounts(db);
     const email = "ada@example.com";
 
@@ -133,9 +133,7 @@ dbTest.for([
       photo: "https://example.com/second.png",
     });
 
-    expect(created).toMatchObject({
-      user: { name: "Ada", image: "https://example.com/first.png" },
-    });
+    expect(created).toMatchObject({ user: { name: "Ada", image } });
     expect(returning).toEqual(created);
   },
 );

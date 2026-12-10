@@ -125,4 +125,5 @@ Then sign in: `codex mcp login linear-tnt`, or **Authenticate** in the VS Code e
 | `password authentication failed`                        | Reset the local db, see `docs/database.md`                                                 |
 | `No test files found` from `pnpm test:integration`      | Start Docker and run again, see `docs/testing.md`                                          |
 | 42 says the redirect URI is invalid                     | Your 42 app lacks that exact Redirect URI, see "Keys for sign-in with 42"                  |
+| `error=invalid_code` after sign-in with 42              | Your 42 secret has changed: copy the new one to `.env` and restart the api                 |
 | Google says `redirect_uri_mismatch`                     | Your Google app lacks that exact Redirect URI. A new one can take a few hours to work      |
