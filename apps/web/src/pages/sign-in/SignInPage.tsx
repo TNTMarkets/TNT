@@ -54,6 +54,9 @@ export function SignInPage() {
         className="self-start border px-3 py-1">
         {t("with42")}
       </button>
+      <button type="button" className="self-start border px-3 py-1">
+        {t("withGoogle")}
+      </button>
     </main>
   );
 }
