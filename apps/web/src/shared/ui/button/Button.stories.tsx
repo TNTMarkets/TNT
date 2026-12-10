@@ -68,6 +68,17 @@ export const SoftL: Story = {
   render: (args) => <ButtonSoftL {...args} />,
 };
 
+export const SoftLDisabled: Story = {
+  render: (args) => <ButtonSoftL {...args} />,
+  args: { disabled: true },
+  play: async ({ canvas, args }) => {
+    const button = canvas.getByRole("button", { name: "Button" });
+    await expect(button).toBeDisabled();
+    await userEvent.click(button);
+    await expect(args.onClick).not.toHaveBeenCalled();
+  },
+};
+
 export const Disabled: Story = {
   args: { disabled: true },
   play: async ({ canvas, args }) => {
