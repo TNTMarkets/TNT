@@ -13,7 +13,6 @@ type ProviderAccount = {
   emailVerified?: boolean;
 };
 
-// Goes through the whole sign-in; only the provider's own answers are fake
 export async function signInWith(
   app: RequestListener,
   provider: SignInProvider,
