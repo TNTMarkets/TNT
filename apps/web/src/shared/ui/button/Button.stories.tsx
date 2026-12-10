@@ -56,8 +56,30 @@ export const AccentM: Story = {
   render: (args) => <ButtonAccentM {...args} />,
 };
 
+export const AccentMDisabled: Story = {
+  render: (args) => <ButtonAccentM {...args} />,
+  args: { disabled: true },
+  play: async ({ canvas, args }) => {
+    const button = canvas.getByRole("button", { name: "Button" });
+    await expect(button).toBeDisabled();
+    await userEvent.click(button);
+    await expect(args.onClick).not.toHaveBeenCalled();
+  },
+};
+
 export const AccentL: Story = {
   render: (args) => <ButtonAccentL {...args} />,
+};
+
+export const AccentLDisabled: Story = {
+  render: (args) => <ButtonAccentL {...args} />,
+  args: { disabled: true },
+  play: async ({ canvas, args }) => {
+    const button = canvas.getByRole("button", { name: "Button" });
+    await expect(button).toBeDisabled();
+    await userEvent.click(button);
+    await expect(args.onClick).not.toHaveBeenCalled();
+  },
 };
 
 export const SoftM: Story = {
