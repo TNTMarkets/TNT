@@ -39,8 +39,30 @@ export const PrimaryL: Story = {
   },
 };
 
+export const PrimaryLDisabled: Story = {
+  render: (args) => <ButtonPrimaryL {...args} />,
+  args: { disabled: true },
+  play: async ({ canvas, args }) => {
+    const button = canvas.getByRole("button", { name: "Button" });
+    await expect(button).toBeDisabled();
+    await userEvent.click(button);
+    await expect(args.onClick).not.toHaveBeenCalled();
+  },
+};
+
 export const SecondaryM: Story = {
   render: (args) => <ButtonSecondaryM {...args} />,
+};
+
+export const SecondaryMDisabled: Story = {
+  render: (args) => <ButtonSecondaryM {...args} />,
+  args: { disabled: true },
+  play: async ({ canvas, args }) => {
+    const button = canvas.getByRole("button", { name: "Button" });
+    await expect(button).toBeDisabled();
+    await userEvent.click(button);
+    await expect(args.onClick).not.toHaveBeenCalled();
+  },
 };
 
 export const SecondaryL: Story = {
@@ -49,6 +71,17 @@ export const SecondaryL: Story = {
     const button = canvas.getByRole("button", { name: "Button" });
     await expect(button.getBoundingClientRect().width).toBe(110);
     await expect(button.getBoundingClientRect().height).toBe(52);
+  },
+};
+
+export const SecondaryLDisabled: Story = {
+  render: (args) => <ButtonSecondaryL {...args} />,
+  args: { disabled: true },
+  play: async ({ canvas, args }) => {
+    const button = canvas.getByRole("button", { name: "Button" });
+    await expect(button).toBeDisabled();
+    await userEvent.click(button);
+    await expect(args.onClick).not.toHaveBeenCalled();
   },
 };
 
