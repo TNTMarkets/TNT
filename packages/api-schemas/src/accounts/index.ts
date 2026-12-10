@@ -26,3 +26,6 @@ export const sessionsResponseSchema = z.object({
 });
 // TODO: TNT-53 — use in the Settings tab
 export type SessionsResponse = z.infer<typeof sessionsResponseSchema>;
+
+export const signInProviderSchema = z.enum(["42", "google"]);
+export type SignInProvider = z.infer<typeof signInProviderSchema>;

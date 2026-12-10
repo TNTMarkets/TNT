@@ -3,9 +3,8 @@ import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { genericOAuth } from "better-auth/plugins";
 import type { Db } from "#platform/db/db.ts";
 import type { AuthConfig } from "./config.ts";
+import { INTRA42_API } from "./providers/42.ts";
 import * as schema from "./schema.ts";
-
-const INTRA42_API = "https://api.intra.42.fr";
 
 export function createAuth({
   db,
