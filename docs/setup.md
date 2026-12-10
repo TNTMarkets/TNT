@@ -43,6 +43,23 @@ Sign-in needs your own 42 app; don't share its secret.
 3. From the app's page, put UID and SECRET into `.env` as `INTRA42_CLIENT_ID` and
    `INTRA42_CLIENT_SECRET`.
 
+### Keys for sign-in with Google
+
+The api doesn't start without these two values. Not going to sign in with Google? Put any text in
+both and skip the steps.
+
+1. Open <https://console.cloud.google.com/auth/clients> and create a project, e.g. `tnt-dev`.
+2. If Google asks to configure the app first: any app name, your email, audience **External**.
+3. **Create client**, type **Web application**. Leave JavaScript origins empty. Redirect URIs:
+
+   ```
+   http://localhost:5173/api/auth/callback/google
+   https://localhost:8443/api/auth/callback/google
+   ```
+
+4. Put Client ID and Client secret into `.env` as `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`.
+   Google shows the secret only once.
+
 ## Run the app
 
 ### With Docker
@@ -108,3 +125,4 @@ Then sign in: `codex mcp login linear-tnt`, or **Authenticate** in the VS Code e
 | `password authentication failed`                        | Reset the local db, see `docs/database.md`                                                 |
 | `No test files found` from `pnpm test:integration`      | Start Docker and run again, see `docs/testing.md`                                          |
 | 42 says the redirect URI is invalid                     | Your 42 app lacks that exact Redirect URI, see "Keys for sign-in with 42"                  |
+| Google says `redirect_uri_mismatch`                     | Your Google app lacks that exact Redirect URI. A new one can take a few hours to work      |

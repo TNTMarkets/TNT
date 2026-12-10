@@ -3,7 +3,8 @@ import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { genericOAuth } from "better-auth/plugins";
 import type { Db } from "#platform/db/db.ts";
 import type { AuthConfig } from "./config.ts";
-import { INTRA42_API } from "./providers/42.ts";
+import { intra42Provider } from "./providers/42.ts";
+import { googleProvider } from "./providers/google.ts";
 import * as schema from "./schema.ts";
 
 export function createAuth({
@@ -22,26 +23,13 @@ export function createAuth({
     advanced: { database: { generateId: false } },
     account: { encryptOAuthTokens: true },
     session: { updateAge: 60 * 60 },
+    user: {
+      validateUserInfo: ({ user }) =>
+        user.emailVerified ? undefined : { error: "email_not_verified" },
+    },
+    socialProviders: { google: googleProvider(config.google) },
     plugins: [
-      genericOAuth({
-        config: [
-          {
-            providerId: "42",
-            clientId: config.intra42.clientId,
-            clientSecret: config.intra42.clientSecret,
-            authorizationUrl: `${INTRA42_API}/oauth/authorize`,
-            tokenUrl: `${INTRA42_API}/oauth/token`,
-            userInfoUrl: `${INTRA42_API}/v2/me`,
-            scopes: ["public"],
-            mapProfileToUser: (profile) => ({
-              name: String(profile["displayname"] ?? profile["login"]),
-              image: (profile["image"] as { link?: string } | undefined)?.link,
-              // 42 verifies emails
-              emailVerified: true,
-            }),
-          },
-        ],
-      }),
+      genericOAuth({ config: [intra42Provider(config.intra42)] }),
       ...plugins,
     ],
   });
