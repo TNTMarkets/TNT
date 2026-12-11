@@ -68,6 +68,8 @@ jobs:
         run: pnpm test
       - name: Integration tests
         run: pnpm test:integration
+      - name: Screenshot baselines match stories
+        run: pnpm --filter @tnt/web check:screenshots
       - name: Screenshot tests
         run: pnpm test:screenshots
       - name: Screenshot diffs

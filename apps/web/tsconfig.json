@@ -8,6 +8,7 @@
   },
   "include": [
     "src",
+    "scripts",
     ".storybook/*.ts",
     ".storybook/*.tsx",
     "vite.config.ts",

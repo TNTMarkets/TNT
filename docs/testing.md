@@ -39,6 +39,8 @@
 - Every story is screenshotted in a Linux browser inside Docker, so results match on every machine
   and in CI. The first run builds that browser image (about 1 GB download).
 - Baselines live in `__screenshots__/` next to the stories and are committed.
+- After renaming or deleting a story, remove its old PNGs. CI checks for orphan baselines before
+  screenshot tests; run the check with `pnpm --filter @tnt/web check:screenshots`.
 - axe checks every story too; a WCAG 2.2 A/AA violation fails it. The Accessibility tab in
   Storybook shows what's wrong.
 - Changed the UI on purpose? Run `pnpm test:screenshots:update`, look at the new PNGs, commit them.
