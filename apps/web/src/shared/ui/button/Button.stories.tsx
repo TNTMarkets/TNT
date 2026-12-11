@@ -1,18 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent } from "storybook/test";
-import {
-  ButtonAccentL,
-  ButtonAccentM,
-  ButtonPrimaryL,
-  ButtonPrimaryM,
-  ButtonSecondaryL,
-  ButtonSecondaryM,
-  ButtonSoftL,
-  ButtonSoftM,
-} from "./Button.tsx";
+import { Button } from "./Button.tsx";
 
 const meta = {
-  component: ButtonPrimaryM,
+  component: Button,
   parameters: { layout: "centered" },
   args: { children: "Button", onClick: fn() },
   beforeEach: () => async () => {
@@ -21,10 +12,19 @@ const meta = {
       await userEvent.unhover(document.body);
     }
   },
-} satisfies Meta<typeof ButtonPrimaryM>;
+} satisfies Meta<typeof Button>;
 export default meta;
 
 type Story = StoryObj<typeof meta>;
+
+const disabled: Story = {
+  play: async ({ canvas, args }) => {
+    const button = canvas.getByRole("button", { name: "Button" });
+    await expect(button).toBeDisabled();
+    await userEvent.click(button);
+    await expect(args.onClick).not.toHaveBeenCalled();
+  },
+};
 
 const hover: Story = {
   play: async ({ canvas }) => {
@@ -64,43 +64,66 @@ export const PrimaryM: Story = {
   },
 };
 
+export const PrimaryMHover: Story = {
+  ...hover,
+  args: { variant: "primary", size: "m" },
+};
+
+export const PrimaryMFocus: Story = {
+  ...focus,
+  args: { variant: "primary", size: "m" },
+};
+
+export const PrimaryMDisabled: Story = {
+  ...disabled,
+  args: { disabled: true },
+};
+
 export const PrimaryL: Story = {
-  render: (args) => <ButtonPrimaryL {...args} />,
+  args: { variant: "primary", size: "l" },
   play: async ({ canvas }) => {
     const button = canvas.getByRole("button", { name: "Button" });
     await expect(button.getBoundingClientRect().width).toBe(110);
     await expect(button.getBoundingClientRect().height).toBe(52);
   },
+};
+
+export const PrimaryLHover: Story = {
+  ...hover,
+  args: { variant: "primary", size: "l" },
+};
+
+export const PrimaryLFocus: Story = {
+  ...focus,
+  args: { variant: "primary", size: "l" },
 };
 
 export const PrimaryLDisabled: Story = {
-  render: (args) => <ButtonPrimaryL {...args} />,
-  args: { disabled: true },
-  play: async ({ canvas, args }) => {
-    const button = canvas.getByRole("button", { name: "Button" });
-    await expect(button).toBeDisabled();
-    await userEvent.click(button);
-    await expect(args.onClick).not.toHaveBeenCalled();
-  },
+  ...disabled,
+  args: { variant: "primary", size: "l", disabled: true },
 };
 
 export const SecondaryM: Story = {
-  render: (args) => <ButtonSecondaryM {...args} />,
+  args: { variant: "secondary", size: "m" },
+};
+
+export const SecondaryMHover: Story = {
+  ...hover,
+  args: { variant: "secondary", size: "m" },
+};
+
+export const SecondaryMFocus: Story = {
+  ...focus,
+  args: { variant: "secondary", size: "m" },
 };
 
 export const SecondaryMDisabled: Story = {
-  render: (args) => <ButtonSecondaryM {...args} />,
-  args: { disabled: true },
-  play: async ({ canvas, args }) => {
-    const button = canvas.getByRole("button", { name: "Button" });
-    await expect(button).toBeDisabled();
-    await userEvent.click(button);
-    await expect(args.onClick).not.toHaveBeenCalled();
-  },
+  ...disabled,
+  args: { variant: "secondary", size: "m", disabled: true },
 };
 
 export const SecondaryL: Story = {
-  render: (args) => <ButtonSecondaryL {...args} />,
+  args: { variant: "secondary", size: "l" },
   play: async ({ canvas }) => {
     const button = canvas.getByRole("button", { name: "Button" });
     await expect(button.getBoundingClientRect().width).toBe(110);
@@ -108,95 +131,95 @@ export const SecondaryL: Story = {
   },
 };
 
+export const SecondaryLHover: Story = {
+  ...hover,
+  args: { variant: "secondary", size: "l" },
+};
+
+export const SecondaryLFocus: Story = {
+  ...focus,
+  args: { variant: "secondary", size: "l" },
+};
+
 export const SecondaryLDisabled: Story = {
-  render: (args) => <ButtonSecondaryL {...args} />,
-  args: { disabled: true },
-  play: async ({ canvas, args }) => {
-    const button = canvas.getByRole("button", { name: "Button" });
-    await expect(button).toBeDisabled();
-    await userEvent.click(button);
-    await expect(args.onClick).not.toHaveBeenCalled();
-  },
+  ...disabled,
+  args: { variant: "secondary", size: "l", disabled: true },
 };
 
 export const AccentM: Story = {
-  render: (args) => <ButtonAccentM {...args} />,
+  args: { variant: "accent", size: "m" },
 };
 
 export const AccentMHover: Story = {
   ...hover,
-  render: (args) => <ButtonAccentM {...args} />,
+  args: { variant: "accent", size: "m" },
+};
+
+export const AccentMFocus: Story = {
+  ...focus,
+  args: { variant: "accent", size: "m" },
 };
 
 export const AccentMDisabled: Story = {
-  render: (args) => <ButtonAccentM {...args} />,
-  args: { disabled: true },
-  play: async ({ canvas, args }) => {
-    const button = canvas.getByRole("button", { name: "Button" });
-    await expect(button).toBeDisabled();
-    await userEvent.click(button);
-    await expect(args.onClick).not.toHaveBeenCalled();
-  },
+  ...disabled,
+  args: { variant: "accent", size: "m", disabled: true },
 };
 
 export const AccentL: Story = {
-  render: (args) => <ButtonAccentL {...args} />,
+  args: { variant: "accent", size: "l" },
 };
 
 export const AccentLHover: Story = {
   ...hover,
-  render: (args) => <ButtonAccentL {...args} />,
+  args: { variant: "accent", size: "l" },
+};
+
+export const AccentLFocus: Story = {
+  ...focus,
+  args: { variant: "accent", size: "l" },
 };
 
 export const AccentLDisabled: Story = {
-  render: (args) => <ButtonAccentL {...args} />,
-  args: { disabled: true },
-  play: async ({ canvas, args }) => {
-    const button = canvas.getByRole("button", { name: "Button" });
-    await expect(button).toBeDisabled();
-    await userEvent.click(button);
-    await expect(args.onClick).not.toHaveBeenCalled();
-  },
+  ...disabled,
+  args: { variant: "accent", size: "l", disabled: true },
 };
 
 export const SoftM: Story = {
-  render: (args) => <ButtonSoftM {...args} />,
+  args: { variant: "soft", size: "m" },
+};
+
+export const SoftMHover: Story = {
+  ...hover,
+  args: { variant: "soft", size: "m" },
+};
+
+export const SoftMFocus: Story = {
+  ...focus,
+  args: { variant: "soft", size: "m" },
 };
 
 export const SoftMDisabled: Story = {
-  render: (args) => <ButtonSoftM {...args} />,
-  args: { disabled: true },
-  play: async ({ canvas, args }) => {
-    const button = canvas.getByRole("button", { name: "Button" });
-    await expect(button).toBeDisabled();
-    await userEvent.click(button);
-    await expect(args.onClick).not.toHaveBeenCalled();
-  },
+  ...disabled,
+  args: { variant: "soft", size: "m", disabled: true },
 };
 
 export const SoftL: Story = {
-  render: (args) => <ButtonSoftL {...args} />,
+  args: { variant: "soft", size: "l" },
+};
+
+export const SoftLHover: Story = {
+  ...hover,
+  args: { variant: "soft", size: "l" },
+};
+
+export const SoftLFocus: Story = {
+  ...focus,
+  args: { variant: "soft", size: "l" },
 };
 
 export const SoftLDisabled: Story = {
-  render: (args) => <ButtonSoftL {...args} />,
-  args: { disabled: true },
-  play: async ({ canvas, args }) => {
-    const button = canvas.getByRole("button", { name: "Button" });
-    await expect(button).toBeDisabled();
-    await userEvent.click(button);
-    await expect(args.onClick).not.toHaveBeenCalled();
-  },
-};
-
-export const Disabled: Story = {
-  args: { disabled: true },
-  play: async ({ canvas, args }) => {
-    const button = canvas.getByRole("button", { name: "Button" });
-    await expect(button).toBeDisabled();
-    await userEvent.click(button);
-    await expect(args.onClick).not.toHaveBeenCalled();
-  },
+  ...disabled,
+  args: { variant: "soft", size: "l", disabled: true },
 };
 
 export const Submit: Story = {
@@ -206,74 +229,4 @@ export const Submit: Story = {
       canvas.getByRole("button", { name: "Button" }),
     ).toHaveAttribute("type", "submit");
   },
-};
-
-export const PrimaryMFocus: Story = {
-  ...focus,
-  render: (args) => <ButtonPrimaryM {...args} />,
-};
-
-export const PrimaryLFocus: Story = {
-  ...focus,
-  render: (args) => <ButtonPrimaryL {...args} />,
-};
-
-export const SecondaryMFocus: Story = {
-  ...focus,
-  render: (args) => <ButtonSecondaryM {...args} />,
-};
-
-export const SecondaryLFocus: Story = {
-  ...focus,
-  render: (args) => <ButtonSecondaryL {...args} />,
-};
-
-export const AccentMFocus: Story = {
-  ...focus,
-  render: (args) => <ButtonAccentM {...args} />,
-};
-
-export const AccentLFocus: Story = {
-  ...focus,
-  render: (args) => <ButtonAccentL {...args} />,
-};
-
-export const SoftMFocus: Story = {
-  ...focus,
-  render: (args) => <ButtonSoftM {...args} />,
-};
-
-export const SoftLFocus: Story = {
-  ...focus,
-  render: (args) => <ButtonSoftL {...args} />,
-};
-
-export const PrimaryMHover: Story = {
-  ...hover,
-  render: (args) => <ButtonPrimaryM {...args} />,
-};
-
-export const PrimaryLHover: Story = {
-  ...hover,
-  render: (args) => <ButtonPrimaryL {...args} />,
-};
-
-export const SecondaryMHover: Story = {
-  ...hover,
-  render: (args) => <ButtonSecondaryM {...args} />,
-};
-
-export const SecondaryLHover: Story = {
-  ...hover,
-  render: (args) => <ButtonSecondaryL {...args} />,
-};
-
-export const SoftMHover: Story = {
-  ...hover,
-  render: (args) => <ButtonSoftM {...args} />,
-};
-
-export const SoftLHover: Story = {
-  ...hover,
-  render: (args) => <ButtonSoftL {...args} />,
 };
