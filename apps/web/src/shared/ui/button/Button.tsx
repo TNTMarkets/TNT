@@ -2,12 +2,12 @@ import type { ComponentProps } from "react";
 
 const variantClasses = {
   primary:
-    "bg-inverse text-inverse-foreground enabled:hover:bg-state-primary-hover disabled:bg-muted",
+    "bg-inverse text-inverse-foreground enabled:not-aria-disabled:hover:bg-state-primary-hover disabled:bg-muted aria-disabled:bg-muted",
   secondary:
-    "bg-surface text-foreground inset-ring inset-ring-outline enabled:hover:bg-state-muted-hover enabled:hover:inset-ring-outline-strong",
+    "bg-surface text-foreground inset-ring inset-ring-outline enabled:not-aria-disabled:hover:bg-state-muted-hover enabled:not-aria-disabled:hover:inset-ring-outline-strong",
   accent:
-    "bg-accent-fill text-inverse-foreground enabled:hover:bg-state-accent-hover disabled:bg-muted",
-  soft: "bg-muted text-foreground enabled:hover:bg-state-muted-hover",
+    "bg-accent-fill text-inverse-foreground enabled:not-aria-disabled:hover:bg-state-accent-hover disabled:bg-muted aria-disabled:bg-muted",
+  soft: "bg-muted text-foreground enabled:not-aria-disabled:hover:bg-state-muted-hover",
 };
 
 const sizeClasses = {
@@ -31,7 +31,7 @@ export function Button({
     <button
       {...props}
       type={type}
-      className={`inline-flex cursor-pointer items-center justify-center gap-2 rounded-full font-sans whitespace-nowrap focus-visible:ring-2 focus-visible:ring-state-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-hidden disabled:cursor-not-allowed disabled:text-foreground-tertiary ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
+      className={`inline-flex cursor-pointer items-center justify-center gap-2 rounded-full font-sans whitespace-nowrap focus-visible:ring-2 focus-visible:ring-state-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-hidden disabled:cursor-not-allowed disabled:text-foreground-tertiary aria-disabled:cursor-not-allowed aria-disabled:text-foreground-tertiary ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
     />
   );
 }

@@ -74,3 +74,22 @@ export const Disabled: Story = {
     await expect(args.onClick).not.toHaveBeenCalled();
   },
 };
+
+export const AriaDisabled: Story = {
+  args: { "aria-disabled": true },
+  play: async ({ canvas }) => {
+    const button = canvas.getByRole("button", { name: "Notifications" });
+    await expect(button).toHaveAttribute("aria-disabled", "true");
+    await expect(button).not.toBeDisabled();
+    if ("__vitest_browser__" in globalThis) {
+      const { userEvent } = await import("vitest/browser");
+      await userEvent.tab();
+      await expect(button).toHaveFocus();
+      const background = getComputedStyle(button).backgroundColor;
+      await userEvent.hover(button);
+      await expect(button).toHaveStyle({ backgroundColor: background });
+      await userEvent.unhover(button);
+    }
+    button.blur();
+  },
+};
