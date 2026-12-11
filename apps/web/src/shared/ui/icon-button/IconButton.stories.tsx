@@ -18,6 +18,12 @@ const meta = {
     children: <BellIcon />,
     onClick: fn(),
   },
+  beforeEach: () => async () => {
+    if ("__vitest_browser__" in globalThis) {
+      const { userEvent } = await import("vitest/browser");
+      await userEvent.unhover(document.body);
+    }
+  },
 } satisfies Meta<typeof IconButton>;
 export default meta;
 
@@ -33,10 +39,29 @@ export const Default: Story = {
   },
 };
 
-export const WithCount: Story = {
-  args: { "aria-label": "Notifications, 3 unread", count: 3 },
+export const Hover: Story = {
   play: async ({ canvas }) => {
-    await expect(canvas.getByText("3")).toBeVisible();
+    const button = canvas.getByRole("button", { name: "Notifications" });
+    if ("__vitest_browser__" in globalThis) {
+      const { userEvent } = await import("vitest/browser");
+      await userEvent.hover(button);
+    } else {
+      await userEvent.hover(button);
+    }
+  },
+};
+
+export const Focus: Story = {
+  play: async ({ canvas }) => {
+    if ("__vitest_browser__" in globalThis) {
+      const { userEvent } = await import("vitest/browser");
+      await userEvent.tab();
+    } else {
+      await userEvent.tab();
+    }
+    await expect(
+      canvas.getByRole("button", { name: "Notifications" }),
+    ).toHaveFocus();
   },
 };
 

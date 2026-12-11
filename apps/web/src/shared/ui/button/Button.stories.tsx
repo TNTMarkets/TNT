@@ -15,10 +15,44 @@ const meta = {
   component: ButtonPrimaryM,
   parameters: { layout: "centered" },
   args: { children: "Button", onClick: fn() },
+  beforeEach: () => async () => {
+    if ("__vitest_browser__" in globalThis) {
+      const { userEvent } = await import("vitest/browser");
+      await userEvent.unhover(document.body);
+    }
+  },
 } satisfies Meta<typeof ButtonPrimaryM>;
 export default meta;
 
 type Story = StoryObj<typeof meta>;
+
+const hover: Story = {
+  play: async ({ canvas }) => {
+    if ("__vitest_browser__" in globalThis) {
+      const { userEvent } = await import("vitest/browser");
+      await userEvent.hover(canvas.getByRole("button", { name: "Button" }));
+    }
+  },
+};
+
+const focus: Story = {
+  decorators: [
+    (Story) => (
+      <div className="p-1">
+        <Story />
+      </div>
+    ),
+  ],
+  play: async ({ canvas }) => {
+    if ("__vitest_browser__" in globalThis) {
+      const { userEvent } = await import("vitest/browser");
+      await userEvent.tab();
+    } else {
+      await userEvent.tab();
+    }
+    await expect(canvas.getByRole("button", { name: "Button" })).toHaveFocus();
+  },
+};
 
 export const PrimaryM: Story = {
   play: async ({ canvas, args }) => {
@@ -89,6 +123,11 @@ export const AccentM: Story = {
   render: (args) => <ButtonAccentM {...args} />,
 };
 
+export const AccentMHover: Story = {
+  ...hover,
+  render: (args) => <ButtonAccentM {...args} />,
+};
+
 export const AccentMDisabled: Story = {
   render: (args) => <ButtonAccentM {...args} />,
   args: { disabled: true },
@@ -101,6 +140,11 @@ export const AccentMDisabled: Story = {
 };
 
 export const AccentL: Story = {
+  render: (args) => <ButtonAccentL {...args} />,
+};
+
+export const AccentLHover: Story = {
+  ...hover,
   render: (args) => <ButtonAccentL {...args} />,
 };
 
@@ -162,4 +206,74 @@ export const Submit: Story = {
       canvas.getByRole("button", { name: "Button" }),
     ).toHaveAttribute("type", "submit");
   },
+};
+
+export const PrimaryMFocus: Story = {
+  ...focus,
+  render: (args) => <ButtonPrimaryM {...args} />,
+};
+
+export const PrimaryLFocus: Story = {
+  ...focus,
+  render: (args) => <ButtonPrimaryL {...args} />,
+};
+
+export const SecondaryMFocus: Story = {
+  ...focus,
+  render: (args) => <ButtonSecondaryM {...args} />,
+};
+
+export const SecondaryLFocus: Story = {
+  ...focus,
+  render: (args) => <ButtonSecondaryL {...args} />,
+};
+
+export const AccentMFocus: Story = {
+  ...focus,
+  render: (args) => <ButtonAccentM {...args} />,
+};
+
+export const AccentLFocus: Story = {
+  ...focus,
+  render: (args) => <ButtonAccentL {...args} />,
+};
+
+export const SoftMFocus: Story = {
+  ...focus,
+  render: (args) => <ButtonSoftM {...args} />,
+};
+
+export const SoftLFocus: Story = {
+  ...focus,
+  render: (args) => <ButtonSoftL {...args} />,
+};
+
+export const PrimaryMHover: Story = {
+  ...hover,
+  render: (args) => <ButtonPrimaryM {...args} />,
+};
+
+export const PrimaryLHover: Story = {
+  ...hover,
+  render: (args) => <ButtonPrimaryL {...args} />,
+};
+
+export const SecondaryMHover: Story = {
+  ...hover,
+  render: (args) => <ButtonSecondaryM {...args} />,
+};
+
+export const SecondaryLHover: Story = {
+  ...hover,
+  render: (args) => <ButtonSecondaryL {...args} />,
+};
+
+export const SoftMHover: Story = {
+  ...hover,
+  render: (args) => <ButtonSoftM {...args} />,
+};
+
+export const SoftLHover: Story = {
+  ...hover,
+  render: (args) => <ButtonSoftL {...args} />,
 };
