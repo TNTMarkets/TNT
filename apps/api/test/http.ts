@@ -26,16 +26,21 @@ export async function requestWithHeaders(
     const hasBody = body !== undefined || rawBody !== undefined;
     const res = await fetch(`http://localhost:${String(port)}${path}`, {
       method,
+      redirect: "manual",
       headers: hasBody
         ? { "content-type": "application/json", ...headers }
         : headers,
       ...(hasBody ? { body: rawBody ?? JSON.stringify(body) } : {}),
     });
     const isJson = res.headers.get("content-type")?.includes("json");
+    const responseText = await res.text();
     return {
       status: res.status,
       headers: res.headers,
-      body: isJson ? ((await res.json()) as unknown) : await res.text(),
+      body:
+        isJson && responseText
+          ? (JSON.parse(responseText) as unknown)
+          : responseText,
     };
   } finally {
     await shutdown();

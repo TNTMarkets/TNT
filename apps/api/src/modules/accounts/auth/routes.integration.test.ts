@@ -1,7 +1,9 @@
+import { eq } from "drizzle-orm";
 import { expect } from "vitest";
 import { z } from "zod";
 import { dbTest } from "#test/db.ts";
 import { request, requestWithHeaders } from "#test/http.ts";
+import { signInWith } from "#test/sign-in.ts";
 import { insertTestUser } from "#test/users.ts";
 import {
   beforeSessionUpdate,
@@ -77,26 +79,80 @@ dbTest(
   },
 );
 
-dbTest(
-  "sign-in with 42 sends the user to 42 with our app and callback",
-  async ({ db }) => {
+dbTest.for([
+  {
+    provider: "42",
+    signInPage: "https://api.intra.42.fr/oauth/authorize",
+    params: { client_id: "test-client-id" },
+  },
+  {
+    provider: "google",
+    signInPage: "https://accounts.google.com/o/oauth2/v2/auth",
+    // select_account: Google always asks which account to use
+    params: { client_id: "test-google-client-id", prompt: "select_account" },
+  },
+])(
+  "sign-in with $provider sends the user to its page with our app and callback",
+  async ({ provider, signInPage, params }, { db }) => {
     const { app } = await setupAccounts(db);
 
     const { status, body } = await request(app, {
       method: "POST",
       path: "/api/auth/sign-in/social",
-      body: { provider: "42" },
+      body: { provider },
       headers: { origin: config.baseURL },
     });
 
     expect(status).toBe(200);
     const url = new URL(z.object({ url: z.string() }).parse(body).url);
-    expect(`${url.origin}${url.pathname}`).toBe(
-      "https://api.intra.42.fr/oauth/authorize",
-    );
-    expect(url.searchParams.get("client_id")).toBe("test-client-id");
-    expect(url.searchParams.get("redirect_uri")).toBe(
-      "http://localhost:3000/api/auth/callback/42",
-    );
+    expect(`${url.origin}${url.pathname}`).toBe(signInPage);
+    expect(Object.fromEntries(url.searchParams)).toMatchObject({
+      ...params,
+      redirect_uri: `http://localhost:3000/api/auth/callback/${provider}`,
+    });
+  },
+);
+
+dbTest.for([
+  { first: "42", second: "google", image: null },
+  { first: "google", second: "42", image: "https://example.com/first.png" },
+] as const)(
+  "$first and then $second with the same email is one user, with the profile from $first",
+  async ({ first, second, image }, { db }) => {
+    const { app } = await setupAccounts(db);
+    const email = "ada@example.com";
+
+    const { me: created } = await signInWith(app, first, {
+      email,
+      name: "Ada",
+      photo: "https://example.com/first.png",
+    });
+    const { me: returning } = await signInWith(app, second, {
+      email,
+      name: "Ada Lovelace",
+      photo: "https://example.com/second.png",
+    });
+
+    expect(created).toMatchObject({ user: { name: "Ada", image } });
+    expect(returning).toEqual(created);
+  },
+);
+
+dbTest(
+  "sign-in with Google is refused and creates no user when Google hasn't verified the email",
+  async ({ db }) => {
+    const { app } = await setupAccounts(db);
+    const email = "ada@example.com";
+
+    const { location, me } = await signInWith(app, "google", {
+      email,
+      name: "Ada",
+      photo: "https://example.com/ada.png",
+      emailVerified: false,
+    });
+
+    expect(location).toContain("/sign-in?error=email_not_verified");
+    expect(me).toEqual({ user: null });
+    expect(await db.$count(users, eq(users.email, email))).toBe(0);
   },
 );

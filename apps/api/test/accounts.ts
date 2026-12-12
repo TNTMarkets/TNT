@@ -10,6 +10,10 @@ export const testAuthConfig = {
   baseURL: "http://localhost:3000",
   secret: "test-secret-at-least-32-characters-long",
   intra42: { clientId: "test-client-id", clientSecret: "test-client-secret" },
+  google: {
+    clientId: "test-google-client-id",
+    clientSecret: "test-google-client-secret",
+  },
 };
 
 export async function setupAccounts(

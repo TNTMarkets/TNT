@@ -44,6 +44,8 @@ services:
       BETTER_AUTH_URL: https://localhost:${HTTPS_PORT:-8443}
       INTRA42_CLIENT_ID: ${INTRA42_CLIENT_ID:?set it in .env, see docs/setup.md}
       INTRA42_CLIENT_SECRET: ${INTRA42_CLIENT_SECRET:?set it in .env, see docs/setup.md}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:?set it in .env, see docs/setup.md}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:?set it in .env, see docs/setup.md}
     depends_on:
       seed:
         condition: service_completed_successfully
