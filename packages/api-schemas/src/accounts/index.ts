@@ -5,7 +5,7 @@ export const meResponseSchema = z.object({
     .object({
       id: z.uuid(),
       name: z.string(),
-      image: z.string().nullable(),
+      avatar: z.string().nullable(),
     })
     .nullable(),
 });
