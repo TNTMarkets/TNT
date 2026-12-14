@@ -11,6 +11,9 @@ export const meResponseSchema = z.object({
 });
 export type MeResponse = z.infer<typeof meResponseSchema>;
 
+export const avatarResponseSchema = z.object({ avatar: z.string() });
+export type AvatarResponse = z.infer<typeof avatarResponseSchema>;
+
 export const sessionSchema = z.object({
   id: z.uuid(),
   browser: z.string().nullable(),
