@@ -13,6 +13,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006",
+    "check:screenshots": "storybook index --output-file .storybook/index.json --quiet --disable-telemetry && node scripts/check-screenshots.ts .storybook/index.json",
     "typecheck": "tsc && tsc -p e2e",
     "test": "vitest run --project unit",
     "test:e2e": "playwright test --config e2e/playwright.config.ts",

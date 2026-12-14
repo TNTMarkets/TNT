@@ -61,6 +61,11 @@
   --text-label--letter-spacing: 0em;
   --text-label--font-weight: 600;
 
+  --text-badge: 0.6875rem;
+  --text-badge--line-height: 0.875rem;
+  --text-badge--letter-spacing: 0em;
+  --text-badge--font-weight: 700;
+
   --text-small-medium: 0.8125rem;
   --text-small-medium--line-height: 1.125rem;
   --text-small-medium--letter-spacing: 0em;
@@ -80,6 +85,11 @@
   --color-surface: light-dark(#ffffff, #ffffff);
   --color-muted: light-dark(#efefeb, #efefeb);
   --color-inverse: light-dark(#141414, #141414);
+  --color-accent-fill: light-dark(#d6400a, #d6400a);
+  --color-state-primary-hover: light-dark(#33332f, #33332f);
+  --color-state-accent-hover: light-dark(#b8360a, #b8360a);
+  --color-state-muted-hover: light-dark(#e2e2dd, #e2e2dd);
+  --color-state-focus-ring: light-dark(#2f5bff, #2f5bff);
 
   --color-foreground: light-dark(#141414, #141414);
   --color-foreground-secondary: light-dark(#6b6e73, #6b6e73);

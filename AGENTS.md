@@ -74,6 +74,9 @@ say why and propose changing the rule.
   `parameters: { a11y: { test: "todo" } }` with `// TODO: TNT-<n> — <what>`. Never disable rules.
 - Every component with its own markup gets a story. `tags: ["skip-screenshot"]` only for output
   that stays unstable after fixing dates and seeds, e.g. JS-driven animation.
+- An interactive component also gets hover and keyboard-focus stories, set by a play function
+  (`userEvent.hover`, `userEvent.tab`): axe and screenshots don't see these states otherwise.
+  For hover and focus, use `userEvent` from `vitest/browser`, not `storybook/test`.
 - A page or tab story opens the real router at a URL: `parameters: { route: "/path" }`.
 - Test data lives in `apps/web/src/shared/testing/fixtures/`. Reuse it, don't copy it.
 - Stories skip tests-first. New story: check the baseline shows the component correctly. Update
