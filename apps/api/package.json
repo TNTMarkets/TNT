@@ -25,6 +25,7 @@
   "dependencies": {
     "@tnt/api-schemas": "workspace:*",
     "better-auth": "catalog:",
+    "bowser": "catalog:",
     "drizzle-orm": "catalog:",
     "express": "catalog:",
     "postgres": "catalog:",

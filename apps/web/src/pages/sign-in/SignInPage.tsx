@@ -1,9 +1,18 @@
 import { getRouteApi, useRouter } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import {
+  signInProviderSchema,
+  type SignInProvider,
+} from "@tnt/api-schemas/accounts";
 import { redirectAfterSignIn, useAuthClient } from "#modules/accounts/index.ts";
 
 const route = getRouteApi("/sign-in");
+
+const buttonLabels = {
+  "42": "with42",
+  google: "withGoogle",
+} as const satisfies Record<SignInProvider, string>;
 
 export function SignInPage() {
   const { t } = useTranslation("signIn");
@@ -11,16 +20,16 @@ export function SignInPage() {
   const authClient = useAuthClient();
   const router = useRouter();
   const navigate = route.useNavigate();
-  // Not useMutation: it frees the button while leaving for 42
+  // Not useMutation: it frees the button while leaving for the provider
   const [pending, setPending] = useState(false);
 
-  function logInWith42() {
+  function logInWith(provider: SignInProvider) {
     if (pending) return;
     setPending(true);
     const callbackURL = redirectAfterSignIn(redirect);
     authClient.signIn
       .social({
-        provider: "42",
+        provider,
         callbackURL,
         errorCallbackURL: router.buildLocation({
           to: "/sign-in",
@@ -47,13 +56,18 @@ export function SignInPage() {
     <main className="flex flex-col gap-4 p-8">
       <h1 className="text-2xl font-semibold">{t("title")}</h1>
       {error && <p role="alert">{t("failed")}</p>}
-      <button
-        type="button"
-        onClick={logInWith42}
-        aria-disabled={pending}
-        className="self-start border px-3 py-1">
-        {t("with42")}
-      </button>
+      {signInProviderSchema.options.map((provider) => (
+        <button
+          key={provider}
+          type="button"
+          onClick={() => {
+            logInWith(provider);
+          }}
+          aria-disabled={pending}
+          className="self-start border px-3 py-1">
+          {t(buttonLabels[provider])}
+        </button>
+      ))}
     </main>
   );
 }

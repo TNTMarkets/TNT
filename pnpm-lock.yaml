@@ -252,6 +252,9 @@ catalogs:
     better-auth:
       specifier: ^1.7.19
       version: 1.7.19
+    bowser:
+      specifier: ^2.15.1
+      version: 2.15.1
     drizzle-kit:
       specifier: ^0.31.11
       version: 0.31.11
@@ -386,6 +389,9 @@ importers:
       better-auth:
         specifier: 'catalog:'
         version: 1.7.19(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(kysely@0.29.8)(postgres@4.0.0))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@5.0.5)
+      bowser:
+        specifier: 'catalog:'
+        version: 2.15.1
       drizzle-orm:
         specifier: 'catalog:'
         version: 0.45.4(kysely@0.29.8)(postgres@4.0.0)
@@ -2578,6 +2584,9 @@ packages:
   body-parser@2.4.0:
     resolution: {integrity: sha512-Ifk1KcLrxaGt1occQagQNFNNOqRt1LFuehEnHHzB8Z6cRgIxRU1TBaiIsUiCdA+gy5PL7Y1IX31DNKkRmxtXjQ==}
     engines: {node: '>=18'}
+
+  bowser@2.15.1:
+    resolution: {integrity: sha512-ma47ABeUiTsmG4McKDtGCgQSiTCatM97Mlbn13K42N1kPSFE14oN3WFMjtyL4KubhGvQTqYheKl4Qx2bJtMXLQ==}
 
   brace-expansion@1.1.21:
     resolution: {integrity: sha512-9zeA+KLZNNzglF2TPKRQEDyx6Yby7daAkuy8MiPzpXPsYDWi/DRM8jmwUDxokQjYqBpv5DgPiwD4h4ZZSy1Ujw==}
@@ -6614,6 +6623,8 @@ snapshots:
       type-is: 2.1.0
     transitivePeerDependencies:
       - supports-color
+
+  bowser@2.15.1: {}
 
   brace-expansion@1.1.21:
     dependencies:
