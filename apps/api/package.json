@@ -23,12 +23,14 @@
     "db:generate": "drizzle-kit generate"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "catalog:",
     "@tnt/api-schemas": "workspace:*",
     "better-auth": "catalog:",
     "bowser": "catalog:",
     "drizzle-orm": "catalog:",
     "express": "catalog:",
     "postgres": "catalog:",
+    "sharp": "catalog:",
     "zod": "catalog:"
   },
   "devDependencies": {
@@ -36,6 +38,7 @@
     "@types/express": "catalog:",
     "@types/node": "catalog:",
     "drizzle-kit": "catalog:",
+    "testcontainers": "catalog:",
     "vitest": "catalog:"
   }
 }
