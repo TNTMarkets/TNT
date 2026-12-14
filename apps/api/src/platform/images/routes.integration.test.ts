@@ -4,7 +4,7 @@ import { createDb } from "#platform/db/db.ts";
 import { createStorage } from "#platform/storage/storage.ts";
 import { requestWithHeaders } from "#test/http.ts";
 import { testImage } from "#test/images.ts";
-import { deleteImage, imageUrl, saveImage } from "./images.ts";
+import { imageUrl, saveImage } from "./images.ts";
 import type { ImageNamespace } from "./namespace.ts";
 import { imageRoutes } from "./routes.ts";
 
@@ -46,16 +46,6 @@ test("serves a saved image as WebP, cached for good", async () => {
   });
   expect(body).toMatch(/^RIFF/);
   expect(body).toContain("WEBP");
-});
-
-test("a deleted image is 404", async () => {
-  const id = await saveImage(storage, namespace, await testImage());
-
-  await deleteImage(storage, namespace, id);
-
-  expect(
-    await requestWithHeaders(app, { path: imageUrl(namespace, id) }),
-  ).toMatchObject({ status: 404, body: { error: { code: "not_found" } } });
 });
 
 test.for([

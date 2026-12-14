@@ -46,7 +46,7 @@ async function avatarOf(db: Db, userId: string) {
 }
 
 dbTest(
-  "uploads an image whatever its Content-Type says, and its link opens",
+  "uploads an image sent as text/plain: the format comes from the bytes",
   async ({ db }) => {
     const { app, createSession } = await setupAccounts(db);
     const { headers } = await signIn(db, createSession);

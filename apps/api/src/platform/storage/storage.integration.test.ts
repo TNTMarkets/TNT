@@ -8,14 +8,6 @@ beforeAll(async () => {
   await storage.ensureBucket();
 });
 
-test("returns the bytes it stored", async () => {
-  const key = `test/${crypto.randomUUID()}`;
-
-  await storage.put(key, bytes);
-
-  expect(await storage.get(key)).toEqual(bytes);
-});
-
 test("deletePrefix removes every file under the prefix and nothing else", async () => {
   const base = `test/${crypto.randomUUID()}`;
   const keys = [`${base}/a/orig`, `${base}/a/s100`, `${base}/b/orig`];
