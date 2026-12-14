@@ -185,3 +185,23 @@ dbTest(
     expect(logError).toHaveBeenCalledWith(failure);
   },
 );
+
+dbTest(
+  "/me shows the uploaded avatar, not the Google picture",
+  async ({ db }) => {
+    const { app, createSession } = await setupAccounts(db);
+    const { user, headers } = await signIn(db, createSession);
+    await db
+      .update(users)
+      .set({ image: "https://example.com/google.png" })
+      .where(eq(users.id, user.id));
+    const { avatar } = avatarSchema.parse(
+      (await upload(app, headers, await testImage())).body,
+    );
+
+    expect(await request(app, { path: "/api/me", headers })).toMatchObject({
+      status: 200,
+      body: { user: { avatar } },
+    });
+  },
+);
