@@ -40,11 +40,11 @@ export function heicHeader(): Uint8Array<ArrayBuffer> {
   );
 }
 
-// A real one needs about 300 MB of memory
+// A real one needs about 150 MB of memory
 export function hugePng(): Uint8Array<ArrayBuffer> {
   const header = Buffer.alloc(13);
-  header.writeUInt32BE(10_001, 0);
-  header.writeUInt32BE(10_000, 4);
+  header.writeUInt32BE(7072, 0);
+  header.writeUInt32BE(7071, 4);
   header.writeUInt8(8, 8);
   header.writeUInt8(2, 9);
   return new Uint8Array(

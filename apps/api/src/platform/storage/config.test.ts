@@ -11,6 +11,16 @@ test("host defaults to localhost and port to 7070", () => {
   });
 });
 
+test("reads host and port from env", () => {
+  expect(
+    storageConfigFromEnv({
+      ...keys,
+      STORAGE_HOST: "storage",
+      STORAGE_PORT: "9000",
+    }).endpoint,
+  ).toBe("http://storage:9000");
+});
+
 test("names the missing keys and how to fix it", () => {
   const missing = () => storageConfigFromEnv({});
 

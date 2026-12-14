@@ -58,7 +58,7 @@ test.for([
   });
 });
 
-test("rejects an image over 100 million pixels with 413 payload_too_large", async () => {
+test("rejects an image over 50 million pixels with 413 payload_too_large", async () => {
   await expect(processImage(hugePng())).rejects.toMatchObject({
     status: 413,
     code: "payload_too_large",

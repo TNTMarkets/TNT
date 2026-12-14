@@ -5,8 +5,8 @@ export class HttpError extends Error {
   readonly status: number;
   readonly code: string;
 
-  constructor(status: number, code: string) {
-    super(code);
+  constructor(status: number, code: string, options?: { cause: unknown }) {
+    super(code, options);
     this.status = status;
     this.code = code;
   }
@@ -23,6 +23,7 @@ export function errorHandler(
   return (error: unknown, _req, res, _next) => {
     const known = error instanceof HttpError ? error : clientError(error);
     if (!known) logError(error);
+    else if (known.cause !== undefined) logError(known.cause);
     const { status, code } = known ?? new HttpError(500, "internal");
     res.status(status).json(errorResponseSchema.parse({ error: { code } }));
   };

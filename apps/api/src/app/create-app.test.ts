@@ -51,6 +51,28 @@ describe("errors answer JSON", () => {
     });
   });
 
+  test("an HttpError's cause is logged, and the client gets only the code", async () => {
+    const logError = vi.fn();
+    const cause = new Error("decoder ran out of memory");
+    const app = createApp({
+      db,
+      logError,
+      modules: [
+        moduleWith((router) =>
+          router.get("/failed", () => {
+            throw new HttpError(415, "unsupported_image_type", { cause });
+          }),
+        ),
+      ],
+    });
+
+    expect(await request(app, { path: "/api/failed" })).toEqual({
+      status: 415,
+      body: { error: { code: "unsupported_image_type" } },
+    });
+    expect(logError).toHaveBeenCalledWith(cause);
+  });
+
   test("an unexpected error is 500 internal, logged, and its message stays inside", async () => {
     const logError = vi.fn();
     const failure = new Error("secret detail");
