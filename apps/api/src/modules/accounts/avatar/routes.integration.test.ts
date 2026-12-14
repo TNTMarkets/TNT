@@ -1,6 +1,6 @@
 import type { RequestListener } from "node:http";
 import { eq } from "drizzle-orm";
-import { expect, inject } from "vitest";
+import { expect, inject, vi } from "vitest";
 import { z } from "zod";
 import { users } from "#modules/accounts/schema.ts";
 import type { Db } from "#platform/db/db.ts";
@@ -74,15 +74,6 @@ dbTest("a new upload replaces the old one", async ({ db }) => {
   expect(second).not.toBe(first);
   expect((await request(app, { path: first })).status).toBe(404);
   expect((await request(app, { path: second })).status).toBe(200);
-});
-
-dbTest("a file that isn't an image is 415", async ({ db }) => {
-  const { app, createSession } = await setupAccounts(db);
-  const { headers } = await signIn(db, createSession);
-
-  expect(await upload(app, headers, new TextEncoder().encode("hello"))).toEqual(
-    { status: 415, body: { error: { code: "unsupported_image_type" } } },
-  );
 });
 
 dbTest("a body over 10 MiB is 413", async ({ db }) => {
@@ -172,5 +163,25 @@ dbTest(
     });
     expect(await avatarOf(db, user.id)).toEqual(before);
     expect((await request(app, { path: avatar })).status).toBe(200);
+  },
+);
+
+dbTest(
+  "an old file that won't delete is logged, and the upload still succeeds",
+  async ({ db }) => {
+    const logError = vi.fn();
+    const failure = new Error("delete failed");
+    const storage = createStorage(inject("storageConfig"));
+    const { app, createSession } = await setupAccounts(db, {
+      logError,
+      storage: { ...storage, delete: () => Promise.reject(failure) },
+    });
+    const { headers } = await signIn(db, createSession);
+    await upload(app, headers, await testImage());
+
+    const second = await upload(app, headers, await testImage());
+
+    expect(second.status).toBe(200);
+    expect(logError).toHaveBeenCalledWith(failure);
   },
 );

@@ -6,25 +6,37 @@ import type { Storage } from "#platform/storage/storage.ts";
 import { avatarsNamespace } from "./namespace.ts";
 
 export async function updateUserAvatar(
-  { db, storage }: { db: Db; storage: Storage },
+  {
+    db,
+    storage,
+    logError,
+  }: { db: Db; storage: Storage; logError: (error: unknown) => void },
   userId: string,
   bytes: Uint8Array,
 ): Promise<string> {
   const id = await saveImage(storage, avatarsNamespace, bytes);
   const oldId = await updateAvatarColumns(db, userId, { avatarId: id });
-  if (oldId) await deleteImage(storage, avatarsNamespace, oldId);
+  if (oldId) {
+    await deleteImage(storage, avatarsNamespace, oldId).catch(logError);
+  }
   return imageUrl(avatarsNamespace, id);
 }
 
 export async function deleteUserAvatar(
-  { db, storage }: { db: Db; storage: Storage },
+  {
+    db,
+    storage,
+    logError,
+  }: { db: Db; storage: Storage; logError: (error: unknown) => void },
   userId: string,
 ): Promise<void> {
   const oldId = await updateAvatarColumns(db, userId, {
     avatarId: null,
     image: null,
   });
-  if (oldId) await deleteImage(storage, avatarsNamespace, oldId);
+  if (oldId) {
+    await deleteImage(storage, avatarsNamespace, oldId).catch(logError);
+  }
 }
 
 async function updateAvatarColumns(

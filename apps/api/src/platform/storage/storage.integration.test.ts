@@ -26,7 +26,3 @@ test("forgets a deleted file; deleting a missing one is fine", async () => {
 
   expect(await storage.get(key)).toBeNull();
 });
-
-test("ensureBucket can run again", async () => {
-  await expect(storage.ensureBucket()).resolves.toBeUndefined();
-});

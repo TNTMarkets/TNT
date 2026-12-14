@@ -28,7 +28,12 @@ export async function setupAccounts(
   {
     plugins = [],
     storage = createStorage(inject("storageConfig")),
-  }: { plugins?: BetterAuthPlugin[]; storage?: Storage } = {},
+    logError = console.error,
+  }: {
+    plugins?: BetterAuthPlugin[];
+    storage?: Storage;
+    logError?: (error: unknown) => void;
+  } = {},
 ) {
   await storage.ensureBucket();
   const auth = createAuth({
@@ -36,9 +41,10 @@ export async function setupAccounts(
     config: testAuthConfig,
     plugins: [testUtils(), ...plugins],
   });
-  const accounts = createAccountsModule({ db, auth, storage });
+  const accounts = createAccountsModule({ db, auth, storage, logError });
   const app = createApp({
     db,
+    logError,
     auth: accounts.authHandler,
     modules: [
       accounts,

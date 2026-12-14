@@ -12,16 +12,18 @@ export function createAccountsModule({
   db,
   auth,
   storage,
+  logError = console.error,
 }: {
   db: Db;
   auth: Auth;
   storage: Storage;
+  logError?: (error: unknown) => void;
 }) {
   const { getSession, clearSessionCookies } = createSessionHttp(auth);
   const router = Router();
   router.use(authRoutes({ db, getSession }));
   router.use(sessionRoutes({ db, getSession, clearSessionCookies }));
-  router.use(avatarRoutes({ db, storage, getSession }));
+  router.use(avatarRoutes({ db, storage, logError, getSession }));
   return { router, authHandler: toNodeHandler(auth), getSession };
 }
 

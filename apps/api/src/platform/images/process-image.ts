@@ -1,12 +1,13 @@
 import sharp, { type FormatEnum } from "sharp";
 import { HttpError } from "#platform/http/errors.ts";
+import { queued } from "./queued.ts";
 
 const formats: ReadonlySet<keyof FormatEnum> = new Set(["jpeg", "png", "webp"]);
 const maxPixels = 50_000_000;
 const maxSide = 2048;
 
 // Several images decoded at once can run the api out of memory
-export const processImage = queued(reencode);
+export const processImage = queued(reencode, { maxWaiting: 20 });
 
 async function reencode(input: Uint8Array): Promise<Uint8Array> {
   const { format, width, height } = await readHeader(input);
@@ -31,15 +32,6 @@ async function readHeader(input: Uint8Array) {
   } catch {
     throw unsupported();
   }
-}
-
-function queued<T, R>(run: (input: T) => Promise<R>): (input: T) => Promise<R> {
-  let queue: Promise<unknown> = Promise.resolve();
-  return (input) => {
-    const result = queue.then(() => run(input));
-    queue = result.catch(() => undefined);
-    return result;
-  };
 }
 
 function unsupported() {

@@ -13,10 +13,12 @@ import { deleteUserAvatar, updateUserAvatar } from "./queries.ts";
 export function avatarRoutes({
   db,
   storage,
+  logError,
   getSession,
 }: {
   db: Db;
   storage: Storage;
+  logError: (error: unknown) => void;
   getSession: GetSession;
 }): Router {
   const router = Router();
@@ -29,7 +31,7 @@ export function avatarRoutes({
       const body: unknown = req.body;
       const bytes = body instanceof Uint8Array ? body : new Uint8Array();
       const avatar = await updateUserAvatar(
-        { db, storage },
+        { db, storage, logError },
         getCurrentUserId(res),
         bytes,
       );
@@ -38,7 +40,7 @@ export function avatarRoutes({
   );
 
   router.delete("/me/avatar", requireUser(getSession), async (_req, res) => {
-    await deleteUserAvatar({ db, storage }, getCurrentUserId(res));
+    await deleteUserAvatar({ db, storage, logError }, getCurrentUserId(res));
     res.status(204).end();
   });
 
