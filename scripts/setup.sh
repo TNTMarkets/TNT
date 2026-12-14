@@ -68,6 +68,9 @@ git config push.autoSetupRemote true
 
 step ".env"
 [ -e .env ] || cp .env.example .env
+if [ -n "$(tail -c1 .env)" ]; then
+  echo >>.env
+fi
 grep -E '^[A-Z0-9_]+=' .env.example | while IFS= read -r line; do
   name=${line%%=*}
   grep -q "^$name=" .env || { printf '%s\n' "$line" >>.env; echo "Added $name"; }
