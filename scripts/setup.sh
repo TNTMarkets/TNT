@@ -86,4 +86,6 @@ pnpm install
 printf '\nDone. Open a new terminal, run `nvm use` in the repo, then start Docker and run:\n'
 printf '  pnpm --filter @tnt/api dev   # api on :3000, starts the db\n'
 printf '  pnpm --filter @tnt/web dev   # web on http://localhost:5173\n'
-printf 'Sign-in needs your own 42 and Google keys: see "Keys for sign-in" in docs/setup.md\n'
+if grep -qE '^(INTRA42|GOOGLE)_CLIENT_(ID|SECRET)=$' .env; then
+  printf 'Sign-in needs your own 42 and Google keys: see "Keys for sign-in" in docs/setup.md\n'
+fi
