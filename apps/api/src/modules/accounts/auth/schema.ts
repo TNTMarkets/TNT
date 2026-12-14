@@ -14,6 +14,7 @@ export const users = pgTable("users", {
   email: text().notNull().unique(),
   emailVerified: boolean("email_verified").default(false).notNull(),
   image: text(),
+  avatarId: uuid("avatar_id"),
   createdAt: createdAt(),
   updatedAt: updatedAt(),
 });
