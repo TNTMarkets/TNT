@@ -85,7 +85,6 @@ services:
     environment:
       ROOT_ACCESS_KEY: ${STORAGE_ACCESS_KEY:?set it in .env (scripts/setup.sh adds it)}
       ROOT_SECRET_KEY: ${STORAGE_SECRET_KEY:?set it in .env (scripts/setup.sh adds it)}
-      VGW_PORT: ":7070"
       VGW_HEALTH: /health
       VGW_BACKEND: posix
       VGW_BACKEND_ARG: /data

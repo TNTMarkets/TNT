@@ -17,7 +17,7 @@ export default defineConfig({
             "src/**/*.integration.test.ts",
             "test/**/*.integration.test.ts",
           ],
-          globalSetup: ["test/postgres.ts"],
+          globalSetup: ["test/postgres.ts", "test/storage.ts"],
         },
       },
     ],
