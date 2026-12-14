@@ -44,7 +44,7 @@ services:
     environment:
       <<: [*postgres-credentials, *storage-credentials]
       POSTGRES_HOST: db
-      STORAGE_ENDPOINT: http://storage:7070
+      STORAGE_HOST: storage
       BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?set it in .env (scripts/setup.sh creates one)}
       BETTER_AUTH_URL: https://localhost:${HTTPS_PORT:-8443}
       INTRA42_CLIENT_ID: ${INTRA42_CLIENT_ID:?set it in .env, see docs/setup.md}
