@@ -15,16 +15,12 @@ export async function saveImage(
   return id;
 }
 
-export async function deleteImage(
+export function deleteImage(
   storage: Storage,
   namespace: ImageNamespace,
   id: string,
 ): Promise<void> {
-  await Promise.all(
-    namespace.sizes.map((size) =>
-      storage.delete(imageKey(namespace.name, id, size)),
-    ),
-  );
+  return storage.deletePrefix(`${namespace.name}/${id}/`);
 }
 
 export function getImage(

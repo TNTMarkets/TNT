@@ -174,7 +174,7 @@ dbTest(
     const storage = createStorage(inject("storageConfig"));
     const { app, createSession } = await setupAccounts(db, {
       logError,
-      storage: { ...storage, delete: () => Promise.reject(failure) },
+      storage: { ...storage, deletePrefix: () => Promise.reject(failure) },
     });
     const { headers } = await signIn(db, createSession);
     await upload(app, headers, await testImage());

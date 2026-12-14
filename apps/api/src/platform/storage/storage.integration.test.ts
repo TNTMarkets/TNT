@@ -16,13 +16,17 @@ test("returns the bytes it stored", async () => {
   expect(await storage.get(key)).toEqual(bytes);
 });
 
-test("forgets a deleted file; deleting a missing one is fine", async () => {
-  const key = `test/${crypto.randomUUID()}`;
-  await storage.put(key, bytes);
-  expect(await storage.get(key)).toEqual(bytes);
+test("deletePrefix removes every file under the prefix and nothing else", async () => {
+  const base = `test/${crypto.randomUUID()}`;
+  const keys = [`${base}/a/orig`, `${base}/a/s100`, `${base}/b/orig`];
+  await Promise.all(keys.map((key) => storage.put(key, bytes)));
 
-  await storage.delete(key);
-  await storage.delete(key);
+  await storage.deletePrefix(`${base}/a/`);
+  await storage.deletePrefix(`${base}/a/`);
 
-  expect(await storage.get(key)).toBeNull();
+  expect(await Promise.all(keys.map((key) => storage.get(key)))).toEqual([
+    null,
+    null,
+    bytes,
+  ]);
 });
