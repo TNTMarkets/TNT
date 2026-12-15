@@ -43,6 +43,10 @@ export const Default: Story = {
   },
 };
 
+export const Filled: Story = {
+  args: { defaultValue: "you@example.com" },
+};
+
 export const Hover: Story = {
   play: async ({ canvas, args }) => {
     if ("__vitest_browser__" in globalThis) {
@@ -53,13 +57,33 @@ export const Hover: Story = {
 };
 
 export const Focus: Story = {
+  args: { defaultValue: "you@example.com" },
   play: async ({ canvas, args }) => {
     if ("__vitest_browser__" in globalThis) {
       const { userEvent } = await import("vitest/browser");
       await userEvent.tab();
+      await userEvent.keyboard("{End}");
       await expect(
         canvas.getByRole("textbox", { name: args.label }),
       ).toHaveFocus();
     }
+  },
+};
+
+export const Error: Story = {
+  args: { "aria-invalid": true, defaultValue: "you@example.com" },
+};
+
+export const ErrorFocus: Story = {
+  ...Focus,
+  args: { ...Focus.args, "aria-invalid": true },
+};
+
+export const Disabled: Story = {
+  args: { disabled: true, defaultValue: "you@example.com" },
+  play: async ({ canvas, args }) => {
+    await expect(
+      canvas.getByRole("textbox", { name: args.label }),
+    ).toBeDisabled();
   },
 };

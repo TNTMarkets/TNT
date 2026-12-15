@@ -6,6 +6,7 @@ type TextFieldProps = ComponentProps<"input"> & {
 
 export function TextField({
   label,
+  disabled,
   type = "text",
   className = "",
   ...props
@@ -13,11 +14,15 @@ export function TextField({
   return (
     <label
       className={`flex w-90 max-w-full flex-col gap-2 font-sans text-foreground ${className}`}>
-      <span className="text-label">{label}</span>
+      <span
+        className={`text-label ${disabled ? "text-search-placeholder" : ""}`}>
+        {label}
+      </span>
       <input
         {...props}
         type={type}
-        className="h-13 w-full min-w-0 rounded-2xl border border-outline-strong bg-surface px-4 text-body-default text-foreground placeholder:text-search-placeholder"
+        disabled={disabled}
+        className="h-13 w-full min-w-0 rounded-2xl border border-outline-strong bg-surface px-4 text-body-default text-foreground placeholder:text-search-placeholder focus:border-inverse focus:inset-ring-[0.5px] focus:inset-ring-inverse focus:outline-hidden disabled:cursor-not-allowed disabled:border-outline disabled:bg-muted disabled:text-foreground-tertiary disabled:placeholder:text-foreground-tertiary aria-invalid:border-input-error aria-invalid:inset-ring-[0.5px] aria-invalid:inset-ring-input-error aria-invalid:focus:border-input-error aria-invalid:focus:inset-ring-input-error"
       />
     </label>
   );

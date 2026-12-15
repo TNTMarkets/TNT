@@ -95,6 +95,7 @@
   --color-foreground-secondary: light-dark(#6b6e73, #6b6e73);
   --color-foreground-tertiary: light-dark(#a0a3a8, #a0a3a8);
   --color-search-placeholder: light-dark(#686b70, #686b70);
+  --color-input-error: light-dark(#d21e24, #d21e24);
   --color-inverse-foreground: light-dark(#ffffff, #ffffff);
 
   --color-outline: light-dark(#e7e7e3, #e7e7e3);
