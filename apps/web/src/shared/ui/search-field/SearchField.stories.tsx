@@ -7,7 +7,7 @@ const meta = {
   parameters: { layout: "centered" },
   decorators: [
     (Story) => (
-      <div className="p-2">
+      <div className="w-134 max-w-full p-2">
         <Story />
       </div>
     ),
@@ -78,4 +78,19 @@ export const Disabled: Story = {
 
 export const Mobile: Story = {
   globals: { viewport: { value: "mobile" } },
+};
+
+export const WideContainer: Story = {
+  render: (args) => (
+    <div style={{ width: 640 }}>
+      <SearchField {...args} />
+    </div>
+  ),
+  play: async ({ canvas, args }) => {
+    await expect(
+      canvas
+        .getByRole("searchbox", { name: args["aria-label"] })
+        .getBoundingClientRect().width,
+    ).toBe(640);
+  },
 };

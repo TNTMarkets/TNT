@@ -1,6 +1,10 @@
 import type { ComponentProps } from "react";
+import { Input } from "#shared/ui/input/Input.tsx";
 
-type SearchFieldProps = Omit<ComponentProps<"input">, "type"> & {
+type SearchFieldProps = Omit<
+  ComponentProps<typeof Input>,
+  "type" | "variant"
+> & {
   "aria-label": string;
 };
 
@@ -10,12 +14,13 @@ export function SearchField({
   ...props
 }: SearchFieldProps) {
   return (
-    <div className={`relative w-130 max-w-full ${className}`}>
-      <input
+    <div className={`relative w-full min-w-0 ${className}`}>
+      <Input
         {...props}
+        variant="search"
         type="search"
         disabled={disabled}
-        className="h-12 w-full min-w-0 rounded-full bg-muted pr-1.5 pl-12 font-sans text-body-default text-foreground placeholder:text-foreground-secondary focus-visible:ring-2 focus-visible:ring-state-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-hidden disabled:cursor-not-allowed disabled:text-foreground-tertiary disabled:inset-ring disabled:inset-ring-outline disabled:placeholder:text-foreground-tertiary"
+        className="pr-1.5 pl-12"
       />
       <svg
         width="20"
