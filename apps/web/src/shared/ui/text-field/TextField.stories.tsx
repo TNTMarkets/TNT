@@ -49,6 +49,10 @@ export const Filled: Story = {
   args: { defaultValue: "you@example.com" },
 };
 
+export const Mobile: Story = {
+  globals: { viewport: { value: "mobile" } },
+};
+
 export const Hover: Story = {
   play: async ({ canvas, args }) => {
     if ("__vitest_browser__" in globalThis) {

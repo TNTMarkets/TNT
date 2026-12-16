@@ -21,7 +21,7 @@ export function Input({
     <input
       {...props}
       type={type}
-      className={`w-full min-w-0 px-4 font-sans text-body-default text-foreground placeholder:text-foreground-secondary focus:outline-hidden disabled:cursor-not-allowed disabled:text-foreground-tertiary disabled:placeholder:text-foreground-tertiary ${variantClasses[variant]} ${className}`}
+      className={`w-full min-w-0 px-4 font-sans text-body-default text-foreground placeholder:text-foreground-secondary focus:outline-hidden disabled:cursor-not-allowed disabled:text-foreground-tertiary disabled:placeholder:text-foreground-tertiary max-sm:text-(length:--text-body-large) ${variantClasses[variant]} ${className}`}
     />
   );
 }

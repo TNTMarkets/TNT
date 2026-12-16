@@ -35,6 +35,15 @@ export const Search: Story = {
   args: { variant: "search", type: "search" },
 };
 
+export const Mobile: Story = {
+  globals: { viewport: { value: "mobile" } },
+  play: async ({ canvas }) => {
+    await expect(getComputedStyle(canvas.getByRole("textbox")).fontSize).toBe(
+      "16px",
+    );
+  },
+};
+
 export const Hover: Story = {
   play: async ({ canvas }) => {
     if ("__vitest_browser__" in globalThis) {
