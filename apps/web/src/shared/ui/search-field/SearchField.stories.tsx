@@ -79,18 +79,3 @@ export const Disabled: Story = {
 export const Mobile: Story = {
   globals: { viewport: { value: "mobile" } },
 };
-
-export const WideContainer: Story = {
-  render: (args) => (
-    <div style={{ width: 640 }}>
-      <SearchField {...args} />
-    </div>
-  ),
-  play: async ({ canvas, args }) => {
-    await expect(
-      canvas
-        .getByRole("searchbox", { name: args["aria-label"] })
-        .getBoundingClientRect().width,
-    ).toBe(640);
-  },
-};

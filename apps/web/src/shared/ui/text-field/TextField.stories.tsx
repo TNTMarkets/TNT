@@ -138,20 +138,6 @@ export const Descriptions: Story = {
   },
 };
 
-export const WideContainer: Story = {
-  render: (args) => (
-    <div style={{ width: 440 }}>
-      <TextField {...args} />
-    </div>
-  ),
-  play: async ({ canvas, args }) => {
-    await expect(
-      canvas.getByRole("textbox", { name: args.label }).getBoundingClientRect()
-        .width,
-    ).toBe(440);
-  },
-};
-
 export const Disabled: Story = {
   args: { disabled: true, defaultValue: "you@example.com" },
   play: async ({ canvas, args }) => {

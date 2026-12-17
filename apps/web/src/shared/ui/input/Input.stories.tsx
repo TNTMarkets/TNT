@@ -35,6 +35,19 @@ export const Search: Story = {
   args: { variant: "search", type: "search" },
 };
 
+export const WideContainer: Story = {
+  render: (args) => (
+    <div style={{ width: 640 }}>
+      <Input {...args} />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    await expect(
+      canvas.getByRole("textbox").getBoundingClientRect().width,
+    ).toBe(640);
+  },
+};
+
 export const Mobile: Story = {
   globals: { viewport: { value: "mobile" } },
   play: async ({ canvas }) => {
