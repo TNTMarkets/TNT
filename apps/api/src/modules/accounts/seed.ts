@@ -1,6 +1,8 @@
 import type { Db } from "#platform/db/db.ts";
 import { users } from "./auth/schema.ts";
 
+export const demoPassword = "demo-password";
+
 const demoUsers = [
   { name: "Olena Kovalenko", email: "olena@demo.invalid" },
   { name: "Kenji Sato", email: "kenji@demo.invalid" },
