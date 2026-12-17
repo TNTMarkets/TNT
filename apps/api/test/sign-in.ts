@@ -21,7 +21,11 @@ export async function signInWith(
   const start = await requestWithHeaders(app, {
     method: "POST",
     path: "/api/auth/sign-in/social",
-    body: { provider, callbackURL: "/account", errorCallbackURL: "/sign-in" },
+    body: {
+      provider,
+      callbackURL: "/account",
+      errorCallbackURL: "/auth/sign-in",
+    },
     headers: { origin: testAuthConfig.baseURL },
   });
   expect(start.status).toBe(200);

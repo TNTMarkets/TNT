@@ -1,4 +1,5 @@
 export { createWebAuthClient, type WebAuthClient } from "./auth-client.ts";
+export { authErrorCode } from "./auth-error-code.ts";
 export { currentUserQuery } from "./current-user/queries.ts";
 export { requireNoUser } from "./require-no-user.ts";
 export { requireUser } from "./require-user.ts";

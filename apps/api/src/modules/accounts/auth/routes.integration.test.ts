@@ -151,7 +151,7 @@ dbTest(
       emailVerified: false,
     });
 
-    expect(location).toContain("/sign-in?error=email_not_verified");
+    expect(location).toContain("/auth/sign-in?error=email_not_verified");
     expect(me).toEqual({ user: null });
     expect(await db.$count(users, eq(users.email, email))).toBe(0);
   },
@@ -231,7 +231,7 @@ dbTest(
       photo: "https://example.com/ada.png",
     });
 
-    expect(location).toContain("/sign-in?error=account_not_linked");
+    expect(location).toContain("/auth/sign-in?error=account_not_linked");
     expect(me).toEqual({ user: null });
     expect(
       await db.select({ providerId: accounts.providerId }).from(accounts),

@@ -1,9 +1,9 @@
 import { createInstance, type i18n } from "i18next";
 import { listingsLocales } from "#modules/listings/index.ts";
 import { accountLocales } from "#pages/account/locales.ts";
+import { authLocales } from "#pages/auth/locales.ts";
 import { homeLocales } from "#pages/home/locales.ts";
 import { notFoundLocales } from "#pages/not-found/locales.ts";
-import { signInLocales } from "#pages/sign-in/locales.ts";
 import { detectLanguage } from "#shared/i18n/detect-language.ts";
 import { type Language, languages } from "#shared/i18n/languages.ts";
 
@@ -11,7 +11,7 @@ const namespaces = {
   home: homeLocales,
   listings: listingsLocales,
   notFound: notFoundLocales,
-  signIn: signInLocales,
+  auth: authLocales,
   account: accountLocales,
 };
 
