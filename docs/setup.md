@@ -21,7 +21,8 @@ cd TNT
 ```
 
 It asks for your git identity and a nick, installs Node and pnpm for your user, sets the git options
-the team relies on, and creates `.env`. It's safe to run again.
+the team relies on, and creates `.env`. Run it again after a pull: it adds new variables to `.env`
+and keeps the values you have.
 
 When it finishes, open a new terminal and run `nvm use` in the repo. Skip `nvm use` if you already
 had Node 26 and the script didn't install nvm.
@@ -82,11 +83,11 @@ Stop with Ctrl+C, then `docker compose down`. Code changes need another `--build
 Hot reload: the web updates as you save, and the api restarts. Use two terminals:
 
 ```sh
-pnpm --filter @tnt/api dev   # api on :3000, starts the db and applies migrations
+pnpm --filter @tnt/api dev   # api on :3000, starts the db and storage, applies migrations
 pnpm --filter @tnt/web dev   # web on http://localhost:5173
 ```
 
-Stop each with Ctrl+C. The db keeps running until `docker compose down`.
+Stop each with Ctrl+C. The db and storage keep running until `docker compose down`.
 
 ## Agents
 
@@ -116,14 +117,14 @@ Then sign in: `codex mcp login linear-tnt`, or **Authenticate** in the VS Code e
 
 ## Common errors
 
-| What you see                                            | Fix                                                                                        |
-| ------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| `pnpm: command not found`, or `node -v` isn't 26        | Open a new terminal and run `nvm use` in the repo. Still wrong: run the setup again        |
-| `Permission to TNTMarkets/TNT.git denied`               | No write access: ask a repo admin, see "Before you start"                                  |
-| `POSTGRES_PASSWORD` … `set it in .env`                  | No `.env` yet: run `./scripts/setup.sh`                                                    |
-| `port is already allocated` or `address already in use` | Another program has the port. Stop it, or change `POSTGRES_PORT` or `HTTPS_PORT` in `.env` |
-| `password authentication failed`                        | Reset the local db, see `docs/database.md`                                                 |
-| `No test files found` from `pnpm test:integration`      | Start Docker and run again, see `docs/testing.md`                                          |
-| 42 says the redirect URI is invalid                     | Your 42 app lacks that exact Redirect URI, see "Keys for sign-in with 42"                  |
-| `error=invalid_code` after sign-in with 42              | Your 42 secret has changed: copy the new one to `.env` and restart the api                 |
-| Google says `redirect_uri_mismatch`                     | Your Google app lacks that exact Redirect URI. A new one can take a few hours to work      |
+| What you see                                            | Fix                                                                                                        |
+| ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `pnpm: command not found`, or `node -v` isn't 26        | Open a new terminal and run `nvm use` in the repo. Still wrong: run the setup again                        |
+| `Permission to TNTMarkets/TNT.git denied`               | No write access: ask a repo admin, see "Before you start"                                                  |
+| `POSTGRES_PASSWORD` … `set it in .env`                  | No `.env` yet: run `./scripts/setup.sh`                                                                    |
+| `port is already allocated` or `address already in use` | Another program has the port. Stop it, or change `POSTGRES_PORT`, `STORAGE_PORT` or `HTTPS_PORT` in `.env` |
+| `password authentication failed`                        | Reset the local db, see `docs/database.md`                                                                 |
+| `No test files found` from `pnpm test:integration`      | Start Docker and run again, see `docs/testing.md`                                                          |
+| 42 says the redirect URI is invalid                     | Your 42 app lacks that exact Redirect URI, see "Keys for sign-in with 42"                                  |
+| `error=invalid_code` after sign-in with 42              | Your 42 secret has changed: copy the new one to `.env` and restart the api                                 |
+| Google says `redirect_uri_mismatch`                     | Your Google app lacks that exact Redirect URI. A new one can take a few hours to work                      |

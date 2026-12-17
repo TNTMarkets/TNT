@@ -5,6 +5,10 @@ x-postgres-credentials: &postgres-credentials
   POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set it in .env (scripts/setup.sh creates one)}
   POSTGRES_DB: ${POSTGRES_DB:-tnt}
 
+x-storage-credentials: &storage-credentials
+  STORAGE_ACCESS_KEY: ${STORAGE_ACCESS_KEY:?set it in .env (scripts/setup.sh adds it)}
+  STORAGE_SECRET_KEY: ${STORAGE_SECRET_KEY:?set it in .env (scripts/setup.sh adds it)}
+
 services:
   migrate:
     build:
@@ -38,8 +42,9 @@ services:
     init: true
     restart: unless-stopped
     environment:
-      <<: *postgres-credentials
+      <<: [*postgres-credentials, *storage-credentials]
       POSTGRES_HOST: db
+      STORAGE_HOST: storage
       BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?set it in .env (scripts/setup.sh creates one)}
       BETTER_AUTH_URL: https://localhost:${HTTPS_PORT:-8443}
       INTRA42_CLIENT_ID: ${INTRA42_CLIENT_ID:?set it in .env, see docs/setup.md}
@@ -49,6 +54,8 @@ services:
     depends_on:
       seed:
         condition: service_completed_successfully
+      storage:
+        condition: service_healthy
     healthcheck:
       test:
         - CMD
@@ -68,6 +75,23 @@ services:
     healthcheck:
       # -h localhost: over the network Postgres answers only after it has created the user and database
       test: pg_isready -h localhost -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  storage:
+    image: ghcr.io/versity/versitygw:v1.12.0@sha256:6c597c8e9f7aa4ea25ebc1c414349949d1b385a08eac84705e1ec2a876bb8158
+    restart: unless-stopped
+    environment:
+      ROOT_ACCESS_KEY: ${STORAGE_ACCESS_KEY:?set it in .env (scripts/setup.sh adds it)}
+      ROOT_SECRET_KEY: ${STORAGE_SECRET_KEY:?set it in .env (scripts/setup.sh adds it)}
+      VGW_HEALTH: /health
+      VGW_BACKEND: posix
+      VGW_BACKEND_ARG: /data
+    volumes:
+      - storage-data:/data
+    healthcheck:
+      test: wget -q --spider http://localhost:7070/health
       interval: 2s
       timeout: 3s
       retries: 30
@@ -100,3 +124,4 @@ services:
 volumes:
   certs:
   db-data:
+  storage-data:

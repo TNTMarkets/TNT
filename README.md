@@ -5,7 +5,8 @@ A second-hand marketplace web app: post listings, search, and chat with sellers 
 ## Stack
 
 pnpm monorepo · React + Vite (`apps/web`) · Express + Socket.io (`apps/api`) ·
-Zod schemas in `packages/api-schemas` · PostgreSQL + Drizzle · Docker Compose
+Zod schemas in `packages/api-schemas` · PostgreSQL + Drizzle · Versity (S3) + sharp ·
+Docker Compose
 
 ## Tasks
 

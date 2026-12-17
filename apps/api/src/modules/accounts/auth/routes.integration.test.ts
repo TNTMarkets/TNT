@@ -32,7 +32,7 @@ dbTest("GET /api/me answers the signed-in user", async ({ db }) => {
 
   expect(await request(app, { path: "/api/me", headers })).toEqual({
     status: 200,
-    body: { user: { id: user.id, name: "Ada", image: null } },
+    body: { user: { id: user.id, name: "Ada", avatar: null } },
   });
 });
 
@@ -114,11 +114,11 @@ dbTest.for([
 );
 
 dbTest.for([
-  { first: "42", second: "google", image: null },
-  { first: "google", second: "42", image: "https://example.com/first.png" },
+  { first: "42", second: "google", avatar: null },
+  { first: "google", second: "42", avatar: "https://example.com/first.png" },
 ] as const)(
   "$first and then $second with the same email is one user, with the profile from $first",
-  async ({ first, second, image }, { db }) => {
+  async ({ first, second, avatar }, { db }) => {
     const { app } = await setupAccounts(db);
     const email = "ada@example.com";
 
@@ -133,7 +133,7 @@ dbTest.for([
       photo: "https://example.com/second.png",
     });
 
-    expect(created).toMatchObject({ user: { name: "Ada", image } });
+    expect(created).toMatchObject({ user: { name: "Ada", avatar } });
     expect(returning).toEqual(created);
   },
 );

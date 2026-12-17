@@ -11,9 +11,9 @@ export function AccountPage() {
     <main className="flex flex-col gap-4 p-8">
       {user && (
         <header className="flex items-center gap-3">
-          {user.image && (
+          {user.avatar && (
             <img
-              src={user.image}
+              src={user.avatar}
               alt=""
               className="size-16 rounded-full object-cover"
             />

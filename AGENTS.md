@@ -24,11 +24,12 @@ say why and propose changing the rule.
 
 ## Code
 
-- Tests first, for product code in `apps/` and `packages/`: agree on behavior with the user; write
-  the tests plus only the stubs they need to load (files, exports, routes); stubs return a wrong
-  value, never throw; see each test fail on its assertion, never on loading; then code. Don't rewrite a test to change how it fails or to
-  make it pass; if a test is wrong, say so first and wait. Infra that can't be tested: verify by
-  hand, and name the issue that adds the test.
+- Tests first, for product code in `apps/` and `packages/`: agree on behavior with the user as one
+  list, each behavior with its expected result and test level; a behavior found later goes on the
+  list first; write the tests plus only the stubs they need to load (files, exports, routes); stubs
+  return a wrong value, never throw; see each test fail on its assertion, never on loading; then
+  code. Don't rewrite a test to change how it fails or to make it pass; if a test is wrong, say so
+  first and wait. Infra that can't be tested: verify by hand, and name the issue that adds the test.
 - File names: a React component and its story are named after the component (`HomePage.tsx`,
   `HomePage.stories.tsx`); every other file and folder is kebab-case (`parse-request.ts`).
 - DI by hand, no container: modules get their dependencies (db, clients, config) as arguments or

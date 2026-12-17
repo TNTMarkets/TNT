@@ -67,19 +67,28 @@ git config rebase.autoStash true
 git config push.autoSetupRemote true
 
 step ".env"
-if [ -e .env ]; then
-  echo ".env exists, left as is"
-else
-  sed -e "s/^POSTGRES_PASSWORD=.*/POSTGRES_PASSWORD=$(openssl rand -hex 16)/" \
-    -e "s/^BETTER_AUTH_SECRET=.*/BETTER_AUTH_SECRET=$(openssl rand -hex 32)/" \
-    .env.example >.env
-  echo "Created .env from .env.example with a random POSTGRES_PASSWORD and BETTER_AUTH_SECRET"
+[ -e .env ] || cp .env.example .env
+if [ -n "$(tail -c1 .env)" ]; then
+  echo >>.env
 fi
+grep -E '^[A-Z0-9_]+=' .env.example | while IFS= read -r line; do
+  name=${line%%=*}
+  grep -q "^$name=" .env || { printf '%s\n' "$line" >>.env; echo "Added $name"; }
+done
+for name in POSTGRES_PASSWORD BETTER_AUTH_SECRET STORAGE_ACCESS_KEY STORAGE_SECRET_KEY; do
+  if grep -q "^$name=$" .env; then
+    sed -i.bak "s/^$name=$/$name=$(openssl rand -hex 32)/" .env
+    rm .env.bak
+    echo "Filled $name with a random value"
+  fi
+done
 
 step "dependencies and git hooks"
 pnpm install
 
 printf '\nDone. Open a new terminal, run `nvm use` in the repo, then start Docker and run:\n'
-printf '  pnpm --filter @tnt/api dev   # api on :3000, starts the db\n'
+printf '  pnpm --filter @tnt/api dev   # api on :3000, starts the db and storage\n'
 printf '  pnpm --filter @tnt/web dev   # web on http://localhost:5173\n'
-printf 'Sign-in needs your own 42 and Google keys: see "Keys for sign-in" in docs/setup.md\n'
+if grep -qE '^(INTRA42|GOOGLE)_CLIENT_(ID|SECRET)=$' .env; then
+  printf 'Sign-in needs your own 42 and Google keys: see "Keys for sign-in" in docs/setup.md\n'
+fi

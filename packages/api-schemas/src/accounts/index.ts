@@ -5,11 +5,14 @@ export const meResponseSchema = z.object({
     .object({
       id: z.uuid(),
       name: z.string(),
-      image: z.string().nullable(),
+      avatar: z.string().nullable(),
     })
     .nullable(),
 });
 export type MeResponse = z.infer<typeof meResponseSchema>;
+
+export const avatarResponseSchema = z.object({ avatar: z.string() });
+export type AvatarResponse = z.infer<typeof avatarResponseSchema>;
 
 export const sessionSchema = z.object({
   id: z.uuid(),

@@ -16,6 +16,8 @@ env:
   INTRA42_CLIENT_SECRET: ci
   GOOGLE_CLIENT_ID: ci
   GOOGLE_CLIENT_SECRET: ci
+  STORAGE_ACCESS_KEY: ci
+  STORAGE_SECRET_KEY: ci-secret
   SEED_DEMO_DATA: "true"
 
 concurrency:
