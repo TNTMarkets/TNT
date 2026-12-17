@@ -92,7 +92,7 @@
   --color-state-focus-ring: light-dark(#2f5bff, #2f5bff);
 
   --color-foreground: light-dark(#141414, #141414);
-  --color-foreground-secondary: light-dark(#6b6e73, #6b6e73);
+  --color-foreground-secondary: light-dark(#686b70, #686b70);
   --color-foreground-tertiary: light-dark(#a0a3a8, #a0a3a8);
   --color-inverse-foreground: light-dark(#ffffff, #ffffff);
 
@@ -105,7 +105,7 @@
   --color-brand-green: light-dark(#2bb673, #2bb673);
 
   --color-status-online: light-dark(#22c55e, #22c55e);
-  --color-status-danger: light-dark(#e5484d, #e5484d);
+  --color-status-danger: light-dark(#d21e24, #d21e24);
 
   --color-tint-blue: light-dark(#e4eeff, #e4eeff);
   --color-tint-mint: light-dark(#dcf4e6, #dcf4e6);

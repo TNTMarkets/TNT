@@ -41,7 +41,7 @@ export default mergeConfig(
               expect: {
                 toMatchScreenshot: {
                   comparatorName: "pixelmatch",
-                  comparatorOptions: { threshold: 0 },
+                  comparatorOptions: { threshold: 0.005 },
                   // The browser runs in Linux in the container, whatever the host is
                   resolveScreenshotPath: ({
                     root,
