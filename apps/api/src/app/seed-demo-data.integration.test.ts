@@ -3,7 +3,7 @@ import { expect } from "vitest";
 import { demoPassword } from "#modules/accounts/index.ts";
 import { setupAccounts } from "#test/accounts.ts";
 import { dbTest } from "#test/db.ts";
-import { logInWithEmail } from "#test/sign-in.ts";
+import { signInWithEmail } from "#test/sign-in.ts";
 import { seedDemoData } from "./seed-demo-data.ts";
 
 async function userEmails(db: Parameters<typeof seedDemoData>[0]) {
@@ -14,7 +14,7 @@ async function userEmails(db: Parameters<typeof seedDemoData>[0]) {
 }
 
 dbTest(
-  "on an empty database, adds demo users who log in with the demo password, and listings",
+  "on an empty database, adds demo users who sign in with the demo password, and listings",
   async ({ db }) => {
     expect(await seedDemoData(db)).toBe(true);
 
@@ -23,7 +23,7 @@ dbTest(
     const { app } = await setupAccounts(db);
     for (const email of emails) {
       expect(email).toMatch(/@demo\.invalid$/);
-      const { status } = await logInWithEmail(app, {
+      const { status } = await signInWithEmail(app, {
         email,
         password: demoPassword,
       });

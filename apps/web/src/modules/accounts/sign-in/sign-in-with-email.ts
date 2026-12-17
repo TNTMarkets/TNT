@@ -1,24 +1,23 @@
 import type { QueryClient } from "@tanstack/react-query";
+import { currentUserQuery } from "#modules/accounts/current-user/queries.ts";
 
-type EmailAuthClient = {
+type SignInClient = {
   signIn: {
     email: (body: { email: string; password: string }) => Promise<unknown>;
   };
-  signUp: {
-    email: (body: {
-      name: string;
-      email: string;
-      password: string;
-    }) => Promise<unknown>;
-  };
 };
 
-type Deps = { authClient: EmailAuthClient; queryClient: QueryClient };
-
-export async function logInWithEmail(
-  _: Deps & { email: string; password: string },
-): Promise<void> {}
-
-export async function signUpWithEmail(
-  _: Deps & { name: string; email: string; password: string },
-): Promise<void> {}
+export async function signInWithEmail({
+  authClient,
+  queryClient,
+  email,
+  password,
+}: {
+  authClient: SignInClient;
+  queryClient: QueryClient;
+  email: string;
+  password: string;
+}): Promise<void> {
+  await authClient.signIn.email({ email, password });
+  queryClient.removeQueries({ queryKey: currentUserQuery.queryKey });
+}

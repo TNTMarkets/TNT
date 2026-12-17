@@ -3,7 +3,7 @@ import { expect } from "vitest";
 import { z } from "zod";
 import { dbTest } from "#test/db.ts";
 import { request, requestWithHeaders } from "#test/http.ts";
-import { logInWithEmail, signInWith, signUpWithEmail } from "#test/sign-in.ts";
+import { signInWithEmail, signInWith, signUpWithEmail } from "#test/sign-in.ts";
 import { insertTestUser } from "#test/users.ts";
 import {
   beforeSessionUpdate,
@@ -175,21 +175,21 @@ dbTest(
   },
 );
 
-dbTest("log in with the right password logs the user in", async ({ db }) => {
+dbTest("sign-in with the right password signs the user in", async ({ db }) => {
   const { app } = await setupAccounts(db);
   await signUpWithEmail(app, ada);
 
-  const { status, me } = await logInWithEmail(app, ada);
+  const { status, me } = await signInWithEmail(app, ada);
 
   expect(status).toBe(200);
   expect(me).toMatchObject({ user: { name: "Ada" } });
 });
 
-dbTest("log in with a wrong password is refused", async ({ db }) => {
+dbTest("sign-in with a wrong password is refused", async ({ db }) => {
   const { app } = await setupAccounts(db);
   await signUpWithEmail(app, ada);
 
-  const { status, body, me } = await logInWithEmail(app, {
+  const { status, body, me } = await signInWithEmail(app, {
     ...ada,
     password: "wrong-password",
   });

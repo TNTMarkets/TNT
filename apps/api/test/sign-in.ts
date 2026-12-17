@@ -61,7 +61,7 @@ export function signUpWithEmail(app: RequestListener, account: EmailAccount) {
   return sendCredentials(app, "/api/auth/sign-up/email", account);
 }
 
-export function logInWithEmail(
+export function signInWithEmail(
   app: RequestListener,
   { email, password }: Pick<EmailAccount, "email" | "password">,
 ) {
