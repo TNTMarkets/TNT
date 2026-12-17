@@ -1,5 +1,4 @@
 import type { QueryClient } from "@tanstack/react-query";
-import { currentUserQuery } from "#modules/accounts/current-user/queries.ts";
 
 type SignUpClient = {
   signUp: {
@@ -25,5 +24,5 @@ export async function signUpWithEmail({
   password: string;
 }): Promise<void> {
   await authClient.signUp.email({ name, email, password });
-  queryClient.removeQueries({ queryKey: currentUserQuery.queryKey });
+  queryClient.clear();
 }
