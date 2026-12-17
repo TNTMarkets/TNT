@@ -51,7 +51,9 @@ export function SignUpTab() {
         }}
         className="flex flex-col gap-4">
         {signUp.isError && !emailInUse && (
-          <p role="alert">{t("signUp.failed")}</p>
+          <p role="alert" className="text-status-danger">
+            {t("signUp.failed")}
+          </p>
         )}
         <TextField
           label={t("signUp.name")}

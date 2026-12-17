@@ -35,7 +35,7 @@ export function SignInTab() {
     <>
       <h1 className="text-2xl font-semibold">{t("signIn.title")}</h1>
       {error && (
-        <p role="alert">
+        <p role="alert" className="text-status-danger">
           {t(
             error === "account_not_linked"
               ? "signIn.usesPassword"
@@ -56,7 +56,7 @@ export function SignInTab() {
         }}
         className="flex flex-col gap-4">
         {signIn.isError && (
-          <p role="alert">
+          <p role="alert" className="text-status-danger">
             {t(wrongPassword ? "signIn.wrongPassword" : "signIn.failed")}
           </p>
         )}
