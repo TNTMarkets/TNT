@@ -31,6 +31,7 @@ services:
       <<: *postgres-credentials
       POSTGRES_HOST: db
       SEED_DEMO_DATA: ${SEED_DEMO_DATA:-false}
+      BETTER_AUTH_URL: https://localhost:${HTTPS_PORT:-8443}
     depends_on:
       migrate:
         condition: service_completed_successfully

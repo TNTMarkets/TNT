@@ -23,9 +23,13 @@ export function createAuth({
     advanced: { database: { generateId: false } },
     account: { encryptOAuthTokens: true },
     session: { updateAge: 60 * 60 },
+    emailAndPassword: { enabled: true },
     user: {
-      validateUserInfo: ({ user }) =>
-        user.emailVerified ? undefined : { error: "email_not_verified" },
+      // Email check: only for 42 and Google
+      validateUserInfo: ({ user, source }) =>
+        source.method === "oauth" && !user.emailVerified
+          ? { error: "email_not_verified" }
+          : undefined,
     },
     socialProviders: { google: googleProvider(config.google) },
     plugins: [

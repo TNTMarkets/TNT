@@ -1,7 +1,10 @@
+import { hashPassword } from "better-auth/crypto";
 import type { Db } from "#platform/db/db.ts";
-import { users } from "./auth/schema.ts";
+import { accounts, users } from "./auth/schema.ts";
 
 export const demoPassword = "demo-password";
+
+const CREDENTIAL_PROVIDER = "credential";
 
 const demoUsers = [
   { name: "Olena Kovalenko", email: "olena@demo.invalid" },
@@ -12,5 +15,18 @@ const demoUsers = [
 ];
 
 export async function seedAccounts(db: Db): Promise<{ id: string }[]> {
-  return db.insert(users).values(demoUsers).returning({ id: users.id });
+  const seeded = await db
+    .insert(users)
+    .values(demoUsers)
+    .returning({ id: users.id });
+  const password = await hashPassword(demoPassword);
+  await db.insert(accounts).values(
+    seeded.map(({ id }) => ({
+      userId: id,
+      accountId: id,
+      providerId: CREDENTIAL_PROVIDER,
+      password,
+    })),
+  );
+  return seeded;
 }
