@@ -1,6 +1,7 @@
 import { eq } from "drizzle-orm";
 import { expect } from "vitest";
 import { z } from "zod";
+import { AUTH_ERROR_CODES } from "@tnt/api-schemas/accounts";
 import { dbTest } from "#test/db.ts";
 import { request, requestWithHeaders } from "#test/http.ts";
 import { signInWithEmail, signInWith, signUpWithEmail } from "#test/sign-in.ts";
@@ -164,7 +165,7 @@ const ada = {
 };
 
 dbTest(
-  "sign-up with email and password logs the new user in",
+  "sign-up with email and password signs the new user in",
   async ({ db }) => {
     const { app } = await setupAccounts(db);
 
@@ -195,7 +196,9 @@ dbTest("sign-in with a wrong password is refused", async ({ db }) => {
   });
 
   expect(status).toBe(401);
-  expect(body).toMatchObject({ code: "INVALID_EMAIL_OR_PASSWORD" });
+  expect(body).toMatchObject({
+    code: AUTH_ERROR_CODES.INVALID_EMAIL_OR_PASSWORD,
+  });
   expect(me).toEqual({ user: null });
 });
 
@@ -213,7 +216,7 @@ dbTest(
 
     expect(status).toBe(422);
     expect(body).toMatchObject({
-      code: "USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL",
+      code: AUTH_ERROR_CODES.USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL,
     });
     expect(await db.$count(users, eq(users.email, ada.email))).toBe(1);
   },
@@ -231,7 +234,9 @@ dbTest(
       photo: "https://example.com/ada.png",
     });
 
-    expect(location).toContain("/auth/sign-in?error=account_not_linked");
+    expect(location).toContain(
+      `/auth/sign-in?error=${AUTH_ERROR_CODES.ACCOUNT_NOT_LINKED}`,
+    );
     expect(me).toEqual({ user: null });
     expect(
       await db.select({ providerId: accounts.providerId }).from(accounts),

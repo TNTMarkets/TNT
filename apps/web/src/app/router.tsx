@@ -41,10 +41,7 @@ const homeRoute = createRoute({
 const authRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/auth",
-  validateSearch: z.object({
-    redirect: z.string().optional(),
-    error: z.string().optional(),
-  }),
+  validateSearch: z.object({ redirect: z.string().optional() }),
   beforeLoad: requireNoUser,
   component: AuthPage,
 });
@@ -59,6 +56,7 @@ const authIndexRoute = createRoute({
 const signInRoute = createRoute({
   getParentRoute: () => authRoute,
   path: "sign-in",
+  validateSearch: z.object({ error: z.string().optional() }),
   component: SignInTab,
 });
 

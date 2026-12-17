@@ -1,5 +1,12 @@
 {
-  "tabs": { "signIn": "ログイン", "signUp": "新規登録" },
+  "tabs": {
+    "signIn": "ログイン",
+    "signUp": "新規登録"
+  },
+  "fields": {
+    "email": "メールアドレス",
+    "password": "パスワード"
+  },
   "providers": {
     "with42": "42で続ける",
     "withGoogle": "Googleで続ける"
@@ -8,17 +15,13 @@
     "title": "ログイン",
     "failed": "ログインできませんでした。もう一度お試しください。",
     "usesPassword": "このアカウントはパスワードを使っています。パスワードを入力してログインしてください。",
-    "email": "メールアドレス",
-    "password": "パスワード",
     "submit": "ログイン",
     "wrongPassword": "メールアドレスまたはパスワードが違います。"
   },
   "signUp": {
     "title": "アカウントを作成",
     "name": "名前",
-    "email": "メールアドレス",
-    "password": "パスワード",
-    "passwordHint": "8文字以上",
+    "passwordHint": "{{min}}文字以上",
     "submit": "アカウントを作成",
     "emailInUse": "このメールアドレスはすでに使われています。ログインしてください。",
     "failed": "アカウントを作成できませんでした。もう一度お試しください。"

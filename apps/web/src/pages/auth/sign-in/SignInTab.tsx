@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { getRouteApi, useRouter } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { z } from "zod";
+import { AUTH_ERROR_CODES } from "@tnt/api-schemas/accounts";
 import {
   authErrorCode,
   redirectAfterSignIn,
@@ -12,7 +13,7 @@ import { Button } from "#shared/ui/button/Button.tsx";
 import { TextField } from "#shared/ui/text-field/TextField.tsx";
 import { SignInWithProviders } from "#pages/auth/SignInWithProviders.tsx";
 
-const route = getRouteApi("/auth");
+const route = getRouteApi("/auth/sign-in");
 
 const signInFormSchema = z.object({ email: z.string(), password: z.string() });
 
@@ -27,20 +28,22 @@ export function SignInTab() {
       signInWithEmail({ authClient, queryClient, ...values }),
     onSuccess: () => router.navigate({ href: redirectAfterSignIn(redirect) }),
   });
-  const wrongPassword =
-    authErrorCode(signIn.error) ===
-    authClient.$ERROR_CODES.INVALID_EMAIL_OR_PASSWORD.code;
+  const errorTexts: Record<
+    string,
+    "signIn.usesPassword" | "signIn.wrongPassword"
+  > = {
+    [AUTH_ERROR_CODES.ACCOUNT_NOT_LINKED]: "signIn.usesPassword",
+    [AUTH_ERROR_CODES.INVALID_EMAIL_OR_PASSWORD]: "signIn.wrongPassword",
+  };
+  const errorText = (code: string | undefined) =>
+    t((code ? errorTexts[code] : undefined) ?? "signIn.failed");
 
   return (
     <>
       <h1 className="text-2xl font-semibold">{t("signIn.title")}</h1>
-      {error && (
+      {error && signIn.isIdle && (
         <p role="alert" className="text-status-danger">
-          {t(
-            error === "account_not_linked"
-              ? "signIn.usesPassword"
-              : "signIn.failed",
-          )}
+          {errorText(error)}
         </p>
       )}
       <SignInWithProviders redirect={redirect} />
@@ -57,18 +60,18 @@ export function SignInTab() {
         className="flex flex-col gap-4">
         {signIn.isError && (
           <p role="alert" className="text-status-danger">
-            {t(wrongPassword ? "signIn.wrongPassword" : "signIn.failed")}
+            {errorText(authErrorCode(signIn.error))}
           </p>
         )}
         <TextField
-          label={t("signIn.email")}
+          label={t("fields.email")}
           name="email"
           type="email"
           autoComplete="email"
           required
         />
         <TextField
-          label={t("signIn.password")}
+          label={t("fields.password")}
           name="password"
           type="password"
           autoComplete="current-password"

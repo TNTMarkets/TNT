@@ -49,7 +49,7 @@ CI's `check:migrations` fails when your migration is older than the newest one o
 - Only tables users write to get demo rows: the module adds them in its `seed.ts`, and
   `app/seed-demo-data.ts` calls it, passing ids from one module to the next.
 - Demo users log in with the password `demo-password`. Their emails are `@demo.invalid`, so no
-  Google or 42 sign-in lands in them. The seed runs only when `BETTER_AUTH_URL` is localhost.
+  Google or 42 sign-in lands in them.
 - Data every database needs (categories) is a migration, not demo data.
 - To get demo data again locally, reset the db.
 

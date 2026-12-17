@@ -1,7 +1,9 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { getRouteApi, useRouter } from "@tanstack/react-router";
+import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { z } from "zod";
+import { AUTH_ERROR_CODES, passwordMinLength } from "@tnt/api-schemas/accounts";
 import {
   authErrorCode,
   redirectAfterSignIn,
@@ -12,7 +14,7 @@ import { Button } from "#shared/ui/button/Button.tsx";
 import { TextField } from "#shared/ui/text-field/TextField.tsx";
 import { SignInWithProviders } from "#pages/auth/SignInWithProviders.tsx";
 
-const route = getRouteApi("/auth");
+const route = getRouteApi("/auth/sign-up");
 
 const signUpFormSchema = z.object({
   name: z.string(),
@@ -26,14 +28,22 @@ export function SignUpTab() {
   const authClient = useAuthClient();
   const queryClient = useQueryClient();
   const router = useRouter();
+  const emailField = useRef<HTMLInputElement>(null);
   const signUp = useMutation({
     mutationFn: (values: z.infer<typeof signUpFormSchema>) =>
       signUpWithEmail({ authClient, queryClient, ...values }),
     onSuccess: () => router.navigate({ href: redirectAfterSignIn(redirect) }),
+    onError: (error) => {
+      if (
+        authErrorCode(error) ===
+        AUTH_ERROR_CODES.USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL
+      )
+        emailField.current?.focus();
+    },
   });
   const emailInUse =
     authErrorCode(signUp.error) ===
-    authClient.$ERROR_CODES.USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL.code;
+    AUTH_ERROR_CODES.USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL;
 
   return (
     <>
@@ -62,7 +72,8 @@ export function SignUpTab() {
           required
         />
         <TextField
-          label={t("signUp.email")}
+          ref={emailField}
+          label={t("fields.email")}
           name="email"
           type="email"
           autoComplete="email"
@@ -70,13 +81,13 @@ export function SignUpTab() {
           {...(emailInUse && { error: t("signUp.emailInUse") })}
         />
         <TextField
-          label={t("signUp.password")}
+          label={t("fields.password")}
           name="password"
           type="password"
           autoComplete="new-password"
-          minLength={8}
+          minLength={passwordMinLength}
           required
-          helper={t("signUp.passwordHint")}
+          helper={t("signUp.passwordHint", { min: passwordMinLength })}
         />
         <Button
           type="submit"

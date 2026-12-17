@@ -2,18 +2,13 @@ import { seedDemoData } from "#app/seed-demo-data.ts";
 import { dbConfigFromEnv } from "#platform/db/config.ts";
 import { createDb } from "#platform/db/db.ts";
 
-const isLocalhost =
-  URL.parse(process.env["BETTER_AUTH_URL"] ?? "")?.hostname === "localhost";
-
-if (process.env["SEED_DEMO_DATA"] === "true" && isLocalhost) {
+if (process.env["SEED_DEMO_DATA"] === "true") {
   const db = createDb(dbConfigFromEnv(process.env));
   const seeded = await seedDemoData(db);
   await db.$client.end();
   console.log(
-    seeded ? "added demo data" : "database has users: demo data skipped",
+    seeded ? "Added demo data" : "Skipped demo data: the database has users",
   );
 } else {
-  console.log(
-    "SEED_DEMO_DATA is not true or the app is not on localhost: demo data skipped",
-  );
+  console.log("Skipped demo data: SEED_DEMO_DATA is not true");
 }
