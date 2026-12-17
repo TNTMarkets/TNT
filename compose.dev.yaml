@@ -2,3 +2,6 @@ services:
   db:
     ports:
       - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+  storage:
+    ports:
+      - "127.0.0.1:${STORAGE_PORT:-7070}:7070"

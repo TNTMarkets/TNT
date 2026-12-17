@@ -1,10 +1,17 @@
 import { eq } from "drizzle-orm";
+import { inject } from "vitest";
 import type { BetterAuthPlugin } from "better-auth";
 import { testUtils, type TestHelpers } from "better-auth/plugins";
 import type { Db } from "#platform/db/db.ts";
 import { createApp } from "#app/create-app.ts";
-import { createAccountsModule, createAuth } from "#modules/accounts/index.ts";
+import {
+  avatarsNamespace,
+  createAccountsModule,
+  createAuth,
+} from "#modules/accounts/index.ts";
 import { sessions } from "#modules/accounts/schema.ts";
+import { imageRoutes } from "#platform/images/routes.ts";
+import { createStorage, type Storage } from "#platform/storage/storage.ts";
 
 export const testAuthConfig = {
   baseURL: "http://localhost:3000",
@@ -18,18 +25,31 @@ export const testAuthConfig = {
 
 export async function setupAccounts(
   db: Db,
-  { plugins = [] }: { plugins?: BetterAuthPlugin[] } = {},
+  {
+    plugins = [],
+    storage = createStorage(inject("storageConfig")),
+    logError = console.error,
+  }: {
+    plugins?: BetterAuthPlugin[];
+    storage?: Storage;
+    logError?: (error: unknown) => void;
+  } = {},
 ) {
+  await storage.ensureBucket();
   const auth = createAuth({
     db,
     config: testAuthConfig,
     plugins: [testUtils(), ...plugins],
   });
-  const accounts = createAccountsModule({ db, auth });
+  const accounts = createAccountsModule({ db, auth, storage, logError });
   const app = createApp({
     db,
+    logError,
     auth: accounts.authHandler,
-    modules: [accounts],
+    modules: [
+      accounts,
+      { router: imageRoutes({ storage, namespaces: [avatarsNamespace] }) },
+    ],
   });
   const { test } = (await auth.$context) as unknown as { test: TestHelpers };
 

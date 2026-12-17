@@ -8,7 +8,7 @@ const meta = {
   parameters: { route: "/account" },
   beforeEach: () =>
     stubFetch({
-      "/api/me": { body: { user: { ...testUser, image: testAvatar } } },
+      "/api/me": { body: { user: { ...testUser, avatar: testAvatar } } },
     }),
   play: async ({ canvas }) => {
     await canvas.findByRole("heading", { name: testUser.name });

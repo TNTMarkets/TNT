@@ -15,7 +15,7 @@
     "db:migrate": "node --env-file-if-exists=../../.env src/migrate.ts",
     "check:migrations": "node scripts/check-migrations.ts",
     "db:seed": "node --env-file-if-exists=../../.env src/seed.ts",
-    "dev": "pnpm db:up && pnpm db:migrate && pnpm db:seed && node --env-file-if-exists=../../.env --watch src/main.ts",
+    "dev": "pnpm compose:dev up --detach --wait db storage && pnpm db:migrate && pnpm db:seed && node --env-file-if-exists=../../.env --watch src/main.ts",
     "start": "node src/main.ts",
     "test": "vitest run --project unit",
     "test:integration": "vitest run --project integration",
@@ -23,12 +23,14 @@
     "db:generate": "drizzle-kit generate"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "catalog:",
     "@tnt/api-schemas": "workspace:*",
     "better-auth": "catalog:",
     "bowser": "catalog:",
     "drizzle-orm": "catalog:",
     "express": "catalog:",
     "postgres": "catalog:",
+    "sharp": "catalog:",
     "zod": "catalog:"
   },
   "devDependencies": {
@@ -36,6 +38,7 @@
     "@types/express": "catalog:",
     "@types/node": "catalog:",
     "drizzle-kit": "catalog:",
+    "testcontainers": "catalog:",
     "vitest": "catalog:"
   }
 }
