@@ -160,7 +160,7 @@ dbTest(
 const ada = {
   name: "Ada",
   email: "ada@example.com",
-  password: "correct-horse",
+  password: "test-password",
 };
 
 dbTest(
