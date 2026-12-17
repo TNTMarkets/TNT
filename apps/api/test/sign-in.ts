@@ -55,6 +55,37 @@ export async function signInWith(
   }
 }
 
+type EmailAccount = { name: string; email: string; password: string };
+
+export function signUpWithEmail(app: RequestListener, account: EmailAccount) {
+  return sendCredentials(app, "/api/auth/sign-up/email", account);
+}
+
+export function logInWithEmail(
+  app: RequestListener,
+  { email, password }: Pick<EmailAccount, "email" | "password">,
+) {
+  return sendCredentials(app, "/api/auth/sign-in/email", { email, password });
+}
+
+async function sendCredentials(
+  app: RequestListener,
+  path: string,
+  body: object,
+) {
+  const res = await requestWithHeaders(app, {
+    method: "POST",
+    path,
+    body,
+    headers: { origin: testAuthConfig.baseURL },
+  });
+  const { body: me } = await request(app, {
+    path: "/api/me",
+    headers: { cookie: cookieHeader(res.headers) },
+  });
+  return { status: res.status, body: res.body, me };
+}
+
 const token = { access_token: "test-access-token", token_type: "Bearer" };
 
 const providerAnswers: Record<

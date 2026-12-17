@@ -3,14 +3,14 @@ import { expect } from "vitest";
 import { z } from "zod";
 import { dbTest } from "#test/db.ts";
 import { request, requestWithHeaders } from "#test/http.ts";
-import { signInWith } from "#test/sign-in.ts";
+import { logInWithEmail, signInWith, signUpWithEmail } from "#test/sign-in.ts";
 import { insertTestUser } from "#test/users.ts";
 import {
   beforeSessionUpdate,
   setupAccounts,
   testAuthConfig as config,
 } from "#test/accounts.ts";
-import { sessions, users } from "./schema.ts";
+import { accounts, sessions, users } from "./schema.ts";
 
 dbTest("GET /api/me answers no user without a session", async ({ db }) => {
   const { app } = await setupAccounts(db);
@@ -154,5 +154,87 @@ dbTest(
     expect(location).toContain("/sign-in?error=email_not_verified");
     expect(me).toEqual({ user: null });
     expect(await db.$count(users, eq(users.email, email))).toBe(0);
+  },
+);
+
+const ada = {
+  name: "Ada",
+  email: "ada@example.com",
+  password: "correct-horse",
+};
+
+dbTest(
+  "sign-up with email and password logs the new user in",
+  async ({ db }) => {
+    const { app } = await setupAccounts(db);
+
+    const { status, me } = await signUpWithEmail(app, ada);
+
+    expect(status).toBe(200);
+    expect(me).toMatchObject({ user: { name: "Ada", avatar: null } });
+  },
+);
+
+dbTest("log in with the right password logs the user in", async ({ db }) => {
+  const { app } = await setupAccounts(db);
+  await signUpWithEmail(app, ada);
+
+  const { status, me } = await logInWithEmail(app, ada);
+
+  expect(status).toBe(200);
+  expect(me).toMatchObject({ user: { name: "Ada" } });
+});
+
+dbTest("log in with a wrong password is refused", async ({ db }) => {
+  const { app } = await setupAccounts(db);
+  await signUpWithEmail(app, ada);
+
+  const { status, body, me } = await logInWithEmail(app, {
+    ...ada,
+    password: "wrong-password",
+  });
+
+  expect(status).toBe(401);
+  expect(body).toMatchObject({ code: "INVALID_EMAIL_OR_PASSWORD" });
+  expect(me).toEqual({ user: null });
+});
+
+dbTest(
+  "sign-up with an email already used with Google is refused and adds no user",
+  async ({ db }) => {
+    const { app } = await setupAccounts(db);
+    await signInWith(app, "google", {
+      email: ada.email,
+      name: "Ada",
+      photo: "https://example.com/ada.png",
+    });
+
+    const { status, body } = await signUpWithEmail(app, ada);
+
+    expect(status).toBe(422);
+    expect(body).toMatchObject({
+      code: "USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL",
+    });
+    expect(await db.$count(users, eq(users.email, ada.email))).toBe(1);
+  },
+);
+
+dbTest(
+  "sign-in with Google to an email with a password is refused and links nothing",
+  async ({ db }) => {
+    const { app } = await setupAccounts(db);
+    await signUpWithEmail(app, ada);
+
+    const { location, me } = await signInWith(app, "google", {
+      email: ada.email,
+      name: "Ada",
+      photo: "https://example.com/ada.png",
+    });
+
+    expect(location).toContain("/sign-in?error=account_not_linked");
+    expect(me).toEqual({ user: null });
+    expect(
+      await db.select({ providerId: accounts.providerId }).from(accounts),
+    ).toEqual([{ providerId: "credential" }]);
   },
 );
