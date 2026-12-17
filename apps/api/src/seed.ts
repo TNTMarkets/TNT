@@ -7,8 +7,8 @@ if (process.env["SEED_DEMO_DATA"] === "true") {
   const seeded = await seedDemoData(db);
   await db.$client.end();
   console.log(
-    seeded ? "added demo data" : "database has users: demo data skipped",
+    seeded ? "Added demo data" : "Skipped demo data: the database has users",
   );
 } else {
-  console.log("SEED_DEMO_DATA is not true: demo data skipped");
+  console.log("Skipped demo data: SEED_DEMO_DATA is not true");
 }

@@ -1,6 +1,7 @@
 import { betterAuth, type BetterAuthPlugin } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { genericOAuth } from "better-auth/plugins";
+import { AUTH_ERROR_CODES, passwordMinLength } from "@tnt/api-schemas/accounts";
 import type { Db } from "#platform/db/db.ts";
 import type { AuthConfig } from "./config.ts";
 import { intra42Provider } from "./providers/42.ts";
@@ -23,9 +24,14 @@ export function createAuth({
     advanced: { database: { generateId: false } },
     account: { encryptOAuthTokens: true },
     session: { updateAge: 60 * 60 },
+    // TODO: TNT-74 — verify the email
+    emailAndPassword: { enabled: true, minPasswordLength: passwordMinLength },
     user: {
-      validateUserInfo: ({ user }) =>
-        user.emailVerified ? undefined : { error: "email_not_verified" },
+      // Email check: only for 42 and Google
+      validateUserInfo: ({ user, source }) =>
+        source.method === "oauth" && !user.emailVerified
+          ? { error: AUTH_ERROR_CODES.EMAIL_NOT_VERIFIED }
+          : undefined,
     },
     socialProviders: { google: googleProvider(config.google) },
     plugins: [

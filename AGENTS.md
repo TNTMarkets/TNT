@@ -32,6 +32,8 @@ say why and propose changing the rule.
   first and wait. Infra that can't be tested: verify by hand, and name the issue that adds the test.
 - File names: a React component and its story are named after the component (`HomePage.tsx`,
   `HomePage.stories.tsx`); every other file and folder is kebab-case (`parse-request.ts`).
+- Constants: `UPPER_CASE` for values fixed outside our code (error codes, external URLs,
+  User-Agent strings); camelCase for the rest.
 - DI by hand, no container: modules get their dependencies (db, clients, config) as arguments or
   props; they never export a live instance or read env. Only the code that starts a process wires
   them up.

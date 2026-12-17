@@ -20,7 +20,7 @@ export function HomePage() {
           </Link>
         ) : (
           !isPending && (
-            <Link to="/sign-in" className="underline">
+            <Link to="/auth/sign-in" className="underline">
               {t("logIn")}
             </Link>
           )
