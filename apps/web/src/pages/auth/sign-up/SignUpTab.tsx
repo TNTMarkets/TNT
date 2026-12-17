@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { getRouteApi, useRouter } from "@tanstack/react-router";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { z } from "zod";
 import { AUTH_ERROR_CODES, passwordMinLength } from "@tnt/api-schemas/accounts";
@@ -33,17 +33,14 @@ export function SignUpTab() {
     mutationFn: (values: z.infer<typeof signUpFormSchema>) =>
       signUpWithEmail({ authClient, queryClient, ...values }),
     onSuccess: () => router.navigate({ href: redirectAfterSignIn(redirect) }),
-    onError: (error) => {
-      if (
-        authErrorCode(error) ===
-        AUTH_ERROR_CODES.USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL
-      )
-        emailField.current?.focus();
-    },
   });
   const emailInUse =
     authErrorCode(signUp.error) ===
     AUTH_ERROR_CODES.USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL;
+
+  useEffect(() => {
+    if (emailInUse) emailField.current?.focus();
+  }, [emailInUse, signUp.submittedAt]);
 
   return (
     <>

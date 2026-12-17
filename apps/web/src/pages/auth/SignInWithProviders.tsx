@@ -2,6 +2,7 @@ import { useRouter } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
+  AUTH_ERROR_CODES,
   signInProviderSchema,
   type SignInProvider,
 } from "@tnt/api-schemas/accounts";
@@ -41,7 +42,7 @@ export function SignInWithProviders({
         setPending(false);
         void router.navigate({
           to: "/auth/sign-in",
-          search: { redirect, error: "sign_in_failed" },
+          search: { redirect, error: AUTH_ERROR_CODES.SIGN_IN_FAILED },
         });
       });
   }

@@ -152,7 +152,9 @@ dbTest(
       emailVerified: false,
     });
 
-    expect(location).toContain("/auth/sign-in?error=email_not_verified");
+    expect(location).toContain(
+      `/auth/sign-in?error=${AUTH_ERROR_CODES.EMAIL_NOT_VERIFIED}`,
+    );
     expect(me).toEqual({ user: null });
     expect(await db.$count(users, eq(users.email, email))).toBe(0);
   },

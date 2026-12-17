@@ -19,7 +19,9 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 
 export const Failed: Story = {
-  parameters: { route: "/auth/sign-in?error=sign_in_failed" },
+  parameters: {
+    route: `/auth/sign-in?error=${AUTH_ERROR_CODES.SIGN_IN_FAILED}`,
+  },
   play: async ({ canvas }) => {
     await canvas.findByRole("alert");
   },
