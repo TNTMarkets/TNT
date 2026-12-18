@@ -1,0 +1,12 @@
+{
+  "breadcrumbs": "パンくずリスト",
+  "home": "ホーム",
+  "description": "説明",
+  "location": "場所",
+  "posted": "投稿日",
+  "loadFailed": "この出品を読み込めませんでした",
+  "notFound": {
+    "title": "この出品は存在しないか、削除されました",
+    "homeLink": "ホームページへ"
+  }
+}
