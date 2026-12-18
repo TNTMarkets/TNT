@@ -1,6 +1,6 @@
 import { afterEach, expect, test, vi } from "vitest";
 import { z } from "zod";
-import { getJson } from "./request.ts";
+import { ApiError, getJson, shouldRetry } from "./request.ts";
 
 const schema = z.object({ name: z.string() });
 
@@ -57,4 +57,11 @@ test("a response that doesn't match the schema is an error, not wrong data", asy
     status: 200,
     code: "invalid_response",
   });
+});
+
+test("client errors (4xx) aren't retried; others are, up to 3 times", () => {
+  expect(shouldRetry(0, new ApiError(404, "listing_not_found"))).toBe(false);
+  expect(shouldRetry(0, new ApiError(500, "internal"))).toBe(true);
+  expect(shouldRetry(0, new TypeError("Failed to fetch"))).toBe(true);
+  expect(shouldRetry(3, new ApiError(500, "internal"))).toBe(false);
 });

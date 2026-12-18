@@ -32,3 +32,10 @@ export async function getJson<T extends z.ZodType>(
   if (!data.success) throw new ApiError(res.status, "invalid_response");
   return data.data;
 }
+
+// A 4xx means the request itself is wrong: asking again gives the same answer
+export function shouldRetry(failures: number, error: unknown): boolean {
+  const clientError =
+    error instanceof ApiError && error.status >= 400 && error.status < 500;
+  return !clientError && failures < 3;
+}

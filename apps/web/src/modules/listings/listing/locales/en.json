@@ -1,0 +1,12 @@
+{
+  "breadcrumbs": "Breadcrumbs",
+  "home": "Home",
+  "description": "Description",
+  "location": "Location",
+  "posted": "Posted",
+  "loadFailed": "Couldn't load this listing",
+  "notFound": {
+    "title": "This listing doesn't exist or was removed",
+    "homeLink": "Go to the home page"
+  }
+}

@@ -16,6 +16,7 @@ import {
 import { AccountPage } from "#pages/account/AccountPage.tsx";
 import { SettingsTab } from "#pages/account/settings/SettingsTab.tsx";
 import { HomePage } from "#pages/home/HomePage.tsx";
+import { ListingPage } from "#pages/listing/ListingPage.tsx";
 import { NotFoundPage } from "#pages/not-found/NotFoundPage.tsx";
 import { SignInPage } from "#pages/sign-in/SignInPage.tsx";
 
@@ -34,6 +35,12 @@ const homeRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/",
   component: HomePage,
+});
+
+const listingRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/listings/$id",
+  component: ListingPage,
 });
 
 const signInRoute = createRoute({
@@ -74,6 +81,7 @@ export function createAppRouter(
     ...(history && { history }),
     routeTree: rootRoute.addChildren([
       homeRoute,
+      listingRoute,
       signInRoute,
       accountRoute.addChildren([accountIndexRoute, accountSettingsRoute]),
     ]),
