@@ -13,7 +13,7 @@ export async function requireUser({
   const user = await context.queryClient.query(currentUserQuery);
   if (!user) {
     redirect({
-      to: "/sign-in",
+      to: "/auth/sign-in",
       search: { redirect: location.href },
       throw: true,
     });

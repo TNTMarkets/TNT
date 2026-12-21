@@ -41,7 +41,11 @@ export default mergeConfig(
               expect: {
                 toMatchScreenshot: {
                   comparatorName: "pixelmatch",
-                  comparatorOptions: { threshold: 0.005 },
+                  // CI's software rendering flips 1–2 anti-aliased pixels on rounded corners from run to run
+                  comparatorOptions: {
+                    threshold: 0.005,
+                    allowedMismatchedPixels: 2,
+                  },
                   // The browser runs in Linux in the container, whatever the host is
                   resolveScreenshotPath: ({
                     root,

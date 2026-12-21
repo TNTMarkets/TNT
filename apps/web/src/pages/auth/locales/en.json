@@ -1,0 +1,29 @@
+{
+  "tabs": {
+    "signIn": "Log in",
+    "signUp": "Sign up"
+  },
+  "fields": {
+    "email": "Email",
+    "password": "Password"
+  },
+  "providers": {
+    "with42": "Continue with 42",
+    "withGoogle": "Continue with Google"
+  },
+  "signIn": {
+    "title": "Log in",
+    "failed": "Couldn't log in. Try again.",
+    "usesPassword": "This account uses a password. Enter your password to log in.",
+    "submit": "Log in",
+    "wrongPassword": "Wrong email or password."
+  },
+  "signUp": {
+    "title": "Create your account",
+    "name": "Name",
+    "passwordHint": "At least {{min}} characters",
+    "submit": "Create account",
+    "emailInUse": "That email is already in use. Log in instead.",
+    "failed": "Couldn't create the account. Try again."
+  }
+}

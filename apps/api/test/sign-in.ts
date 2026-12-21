@@ -21,7 +21,11 @@ export async function signInWith(
   const start = await requestWithHeaders(app, {
     method: "POST",
     path: "/api/auth/sign-in/social",
-    body: { provider, callbackURL: "/account", errorCallbackURL: "/sign-in" },
+    body: {
+      provider,
+      callbackURL: "/account",
+      errorCallbackURL: "/auth/sign-in",
+    },
     headers: { origin: testAuthConfig.baseURL },
   });
   expect(start.status).toBe(200);
@@ -53,6 +57,37 @@ export async function signInWith(
   } finally {
     fetchSpy.mockRestore();
   }
+}
+
+type EmailAccount = { name: string; email: string; password: string };
+
+export function signUpWithEmail(app: RequestListener, account: EmailAccount) {
+  return sendCredentials(app, "/api/auth/sign-up/email", account);
+}
+
+export function signInWithEmail(
+  app: RequestListener,
+  { email, password }: Pick<EmailAccount, "email" | "password">,
+) {
+  return sendCredentials(app, "/api/auth/sign-in/email", { email, password });
+}
+
+async function sendCredentials(
+  app: RequestListener,
+  path: string,
+  body: object,
+) {
+  const res = await requestWithHeaders(app, {
+    method: "POST",
+    path,
+    body,
+    headers: { origin: testAuthConfig.baseURL },
+  });
+  const { body: me } = await request(app, {
+    path: "/api/me",
+    headers: { cookie: cookieHeader(res.headers) },
+  });
+  return { status: res.status, body: res.body, me };
 }
 
 const token = { access_token: "test-access-token", token_type: "Bearer" };
