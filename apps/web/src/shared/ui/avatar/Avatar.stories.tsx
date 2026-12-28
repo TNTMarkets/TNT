@@ -18,6 +18,14 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
+export const M: Story = {
+  args: { size: "m" },
+};
+
+export const MOnline: Story = {
+  args: { size: "m", onlineLabel: "Online" },
+};
+
 export const L: Story = {
   args: { size: "l" },
   play: async ({ canvas }) => {

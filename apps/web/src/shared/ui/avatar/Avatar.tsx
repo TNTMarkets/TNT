@@ -1,6 +1,10 @@
 import type { ComponentProps } from "react";
 
 const sizeClasses = {
+  m: {
+    root: "size-11 text-body-medium leading-none font-bold",
+    online: "size-3 ring-2",
+  },
   l: {
     root: "size-24 text-heading-h1 leading-none tracking-normal",
     online: "size-6.75 ring-3",
@@ -9,13 +13,13 @@ const sizeClasses = {
 
 type AvatarProps = Omit<ComponentProps<"span">, "children"> & {
   initials: string;
-  size?: keyof typeof sizeClasses;
+  size: keyof typeof sizeClasses;
   onlineLabel?: string;
 };
 
 export function Avatar({
   initials,
-  size = "l",
+  size,
   onlineLabel,
   className = "",
   ...props
