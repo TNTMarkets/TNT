@@ -95,6 +95,7 @@
   --color-foreground-secondary: light-dark(#686b70, #686b70);
   --color-foreground-tertiary: light-dark(#a0a3a8, #a0a3a8);
   --color-inverse-foreground: light-dark(#ffffff, #ffffff);
+  --color-on-tint-accent: light-dark(#a32c00, #a32c00);
 
   --color-outline: light-dark(#e7e7e3, #e7e7e3);
   --color-outline-strong: light-dark(#d5d5d0, #d5d5d0);
