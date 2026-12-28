@@ -18,6 +18,14 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
+export const S: Story = {
+  args: { size: "s" },
+};
+
+export const SOnline: Story = {
+  args: { size: "s", onlineLabel: "Online" },
+};
+
 export const M: Story = {
   args: { size: "m" },
 };

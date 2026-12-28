@@ -1,8 +1,12 @@
 import type { ComponentProps } from "react";
 
 const sizeClasses = {
+  s: {
+    root: "size-8 text-xs leading-none",
+    online: "size-2.25 ring-2",
+  },
   m: {
-    root: "size-11 text-body-medium leading-none font-bold",
+    root: "size-11 text-body-medium leading-none",
     online: "size-3 ring-2",
   },
   l: {
